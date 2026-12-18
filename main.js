@@ -352,7 +352,6 @@ const isTR = () => document.documentElement.lang === "tr";
       card.classList.remove("is-tilting");
       card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
     });
-    card.addEventListener("click", () => card.classList.toggle("chips-on"));
   });
 })();
 

@@ -445,7 +445,9 @@ body, .hero, .top, .focus-col, .btn { transition: background-color .3s ease, col
 .stage.running.passed::after { background: var(--amber); border-color: var(--amber); transform: none; animation: running 1.6s ease-in-out infinite; }
 @keyframes running { 50% { box-shadow: 0 0 0 9px color-mix(in srgb, var(--amber) 0%, transparent); } 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--amber) 55%, transparent); } }
 .stage .what { transition: opacity .5s ease, translate .5s ease; }
-.js .stage:not(.passed) .what { opacity: .45; translate: 0 6px; }
+.stage:not(.passed) .stage-status { display: none; }
+.stage.passed .stage-status { animation: pop .45s cubic-bezier(.3, 1.8, .5, 1) .45s both; }
+@keyframes pop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
 .stage-status {
   display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.5rem; border-radius: 999px;
   font-size: 0.72rem; font-weight: 700; vertical-align: 0.2em;
@@ -477,20 +479,20 @@ body, .hero, .top, .focus-col, .btn { transition: background-color .3s ease, col
 .chips li {
   padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
   background: var(--sky-2); color: var(--ink);
-  opacity: 0; translate: 0 8px; transition: opacity .3s ease, translate .4s cubic-bezier(.3, 1.6, .5, 1);
-  transition-delay: calc(var(--i) * 35ms);
+  transition: translate .4s cubic-bezier(.3, 1.6, .5, 1), background-color .25s ease;
+  transition-delay: calc(var(--i) * 30ms);
 }
-.project.tilt:hover .chips li, .project.tilt:focus-within .chips li, .project.tilt.chips-on .chips li { opacity: 1; translate: 0 0; }
+.project.tilt:hover .chips li { translate: 0 -3px; background: color-mix(in srgb, var(--amber) 30%, var(--sky-2)); }
 .js .project.tilt .stack { display: none; }
 
 /* ---------- Links: underline that draws in ---------- */
-main p a, main li a, .foot a {
+main p a:not(.btn), main li a, .foot a {
   text-decoration: none;
   background: linear-gradient(var(--amber), var(--amber)) left bottom / 100% 2px no-repeat;
   transition: background-size .35s cubic-bezier(.6, 0, .2, 1);
 }
-main p a:hover, main li a:hover, .foot a:hover { background-size: 0% 2px; background-position: right bottom; }
-main p a.btn, .post a { background: none; }
+main p a:not(.btn):hover, main li a:hover, .foot a:hover { background-size: 0% 2px; background-position: right bottom; }
+.post a, .contact-list a { background-image: none; }
 
 /* ---------- Buttons: particle burst ---------- */
 .spark { position: fixed; width: 7px; height: 7px; border-radius: 2px; pointer-events: none; z-index: 60;
@@ -512,7 +514,7 @@ main p a.btn, .post a { background: none; }
 /* ---------- Buddy: the figure follows you down the page ---------- */
 .buddy {
   position: fixed; right: clamp(0.5rem, 2vw, 1.5rem); bottom: 0.5rem; z-index: 40;
-  width: clamp(4.5rem, 8vw, 6.5rem); cursor: pointer; pointer-events: auto;
+  width: clamp(3.6rem, 5.5vw, 5rem); cursor: pointer; pointer-events: auto;
   translate: 0 120%; transition: translate .6s cubic-bezier(.3, 1.4, .5, 1);
 }
 .buddy.is-on { translate: 0 0; }
@@ -542,12 +544,11 @@ main p a.btn, .post a { background: none; }
 @media (max-width: 640px) {
   .tiles { grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr)); gap: 0.5rem; }
   .tile { padding: 0.8rem 0.3rem 0.6rem; font-size: 0.74rem; }
-  .chips li { opacity: 1; translate: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tile, .tile-icon, .stage::after, .stage > .track-fill, .stage .what, .chips li, .buddy, .buddy * { animation: none !important; transition: none !important; }
-  .js .stage:not(.passed) .what { opacity: 1; translate: none; }
+  .stage-status { animation: none !important; }
   .chips li { opacity: 1; translate: none; }
   .project.tilt { transform: none !important; }
   .cursor-dot, .cursor-ring, .spark { display: none; }
@@ -556,3 +557,11 @@ main p a.btn, .post a { background: none; }
 .has-cursor, .has-cursor *:not(input):not(textarea) { cursor: none !important; }
 .foot { padding-bottom: 7rem; }
 @media (max-width: 860px) { .theme { margin-left: auto; } .theme + .lang { margin-left: 0; } }
+
+:root[data-theme="dark"] .buddy svg { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .45)); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .buddy svg { filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .45)); } }
+.projects .links { margin-top: 1.25rem; }
+@media (max-width: 640px) {
+  .buddy { width: 3.2rem; }
+  .buddy-bubble { font-size: 0.78rem; padding: 0.3rem 0.6rem; }
+}
