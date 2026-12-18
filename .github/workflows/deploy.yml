@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    # Every day at 06:00 UTC, so new Medium posts show up without a push.
+    - cron: "0 6 * * *"
 
 permissions:
   contents: read
@@ -22,7 +25,7 @@ jobs:
       - name: Check HTML and links inside the site
         run: |
           npx --yes html-validate@9 index.html
-          for f in styles.css main.js favicon.svg Bugrahan_Surucu_cv.pdf; do
+          for f in styles.css main.js favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
 
@@ -35,10 +38,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Refresh Medium posts
+        # Keeps the committed writing.json if Medium can't be reached.
+        run: node scripts/medium.mjs || echo "Medium feed not refreshed, using committed writing.json"
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html styles.css main.js favicon.svg Bugrahan_Surucu_cv.pdf _site/
+          cp index.html styles.css main.js favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf _site/
           [ -f CNAME ] && cp CNAME _site/ || true
       - uses: actions/upload-pages-artifact@v3
       - id: deployment

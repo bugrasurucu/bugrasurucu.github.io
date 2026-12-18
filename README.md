@@ -32,3 +32,11 @@ Sonra http://localhost:8765 adresini aç.
 Kurallar değişebiliyor; PR açmadan önce https://docs.is-a.dev adresine bak.
 
 İleride kendi alan adını almak istersen (ör. `bugrasurucu.dev`, yıllık ücretli), aynı `CNAME` adımı yeterli.
+
+## Avatar
+
+`logo.svg` ve `favicon.svg`: fotoğraflardan çizilmiş avatar (dalgalı saç, amber camlı gözlük, sakal, krem ceket). Sayfadaki büyük avatar ara sıra göz kırpar; "hareketi azalt" açıksa kırpmaz.
+
+## Medium yazıları
+
+"Yazılar" bölümü `writing.json` dosyasından gelir. Yayın workflow'u her gün 06:00 UTC'de ve her push'ta `scripts/medium.mjs` ile https://medium.com/feed/@bugrasurucu adresini okuyup bu dosyayı yeniler. Medium'a ulaşılamazsa repodaki `writing.json` kullanılır, sayfadaki HTML'de de en son yazı yedek olarak durur.

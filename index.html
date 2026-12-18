@@ -3,26 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Buğrahan Sürücü · DevOps Engineer</title>
+  <title>Buğrahan Sürücü, DevOps Engineer</title>
   <meta name="description" content="Buğrahan Sürücü, DevOps Engineer in Istanbul. CI/CD pipelines, Jenkins, Docker, Kubernetes, AWS and agentic AI for infrastructure.">
-  <meta property="og:title" content="Buğrahan Sürücü · DevOps Engineer">
-  <meta property="og:description" content="I make builds faster and releases calmer. CI/CD, Jenkins, Docker, Kubernetes, AWS.">
+  <meta name="theme-color" content="#cfe3f3">
+  <meta property="og:title" content="Buğrahan Sürücü, DevOps Engineer">
+  <meta property="og:description" content="I carry releases from commit to production. CI/CD, Jenkins, Docker, Kubernetes, AWS.">
   <meta property="og:type" content="website">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 
+
   <header class="top">
-    <a class="mark" href="#top" aria-label="Buğrahan Sürücü">bs</a>
+    <a class="brand" href="#top">
+      <img class="brand-mark" src="logo.svg" alt="" width="36" height="36">
+      <span>Buğrahan Sürücü</span>
+    </a>
     <nav aria-label="Sections">
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
-      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#writing" data-i18n="nav.writing">Writing</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <button class="lang" type="button" id="lang" aria-label="Türkçe'ye geç">TR</button>
@@ -30,8 +35,76 @@
 
   <main id="main">
     <section class="hero" id="top">
-      <h1>Buğrahan<br>Sürücü</h1>
-      <p class="lede" data-i18n="hero.lede">DevOps engineer in Istanbul. I make builds faster and releases calmer: Jenkins pipelines, artifact management, containers and cloud infrastructure, and lately agents that run infrastructure for you.</p>
+      <div class="hero-inner">
+        <div class="avatar-wrap">
+        <svg class="avatar" viewBox="0 0 400 400" role="img" aria-labelledby="av-t">
+          <title id="av-t">Buğrahan Sürücü</title>
+          <defs>
+            <clipPath id="av-clip"><circle cx="200" cy="200" r="200"/></clipPath>
+          </defs>
+          <g clip-path="url(#av-clip)">
+            <rect width="400" height="400" fill="#cfe3f3"/>
+            <!-- back hair -->
+            <path fill="#3b2416" d="M88.2 173.4Q88.3 168.7 88.9 164.1Q89.4 159.5 90.2 155.0Q91.1 150.5 92.3 146.0Q93.5 141.5 95.0 137.2Q96.5 132.8 98.4 128.6Q100.2 124.4 102.4 120.4Q104.5 116.3 106.9 112.5Q109.4 108.6 112.1 105.0Q114.8 101.4 117.8 98.0Q120.8 94.6 124.0 91.4Q127.3 88.3 130.7 85.4Q134.2 82.5 137.8 80.0Q141.5 77.4 145.3 75.1Q149.2 72.9 153.1 70.9Q157.1 69.0 161.3 67.4Q165.4 65.8 169.6 64.5Q173.9 63.3 178.2 62.4Q182.5 61.5 186.8 60.9Q191.2 60.4 195.6 60.2Q200.0 60.0 204.4 60.2Q208.8 60.4 213.2 60.9Q217.5 61.5 221.8 62.4Q226.1 63.3 230.4 64.5Q234.6 65.8 238.7 67.4Q242.9 69.0 246.9 70.9Q250.8 72.9 254.7 75.1Q258.5 77.4 262.2 80.0Q265.8 82.5 269.3 85.4Q272.7 88.3 276.0 91.4Q279.2 94.6 282.2 98.0Q285.2 101.4 287.9 105.0Q290.6 108.6 293.1 112.5Q295.5 116.3 297.6 120.4Q299.8 124.4 301.6 128.6Q303.5 132.8 305.0 137.2Q306.5 141.5 307.7 146.0Q308.9 150.5 309.8 155.0Q310.6 159.5 311.1 164.1Q311.7 168.7 311.8 173.4Q312.0 178.0 315.9 183.5Q319.8 189.0 320.3 194.5Q320.9 200.0 318.3 205.5Q315.7 211.0 313.7 216.5Q311.7 222.0 313.4 227.5Q315.1 233.0 319.4 238.5Q323.8 244.0 326.9 249.5Q330.1 255.0 329.5 260.5Q328.9 266.0 326.0 271.5Q323.2 277.0 322.1 282.5Q321.0 288.0 323.7 293.5Q326.5 299.0 330.9 304.5Q335.3 310.0 330.7 314.0Q326.0 318.0 321.0 324.0Q316.0 330.0 308.0 328.0Q300.0 326.0 295.0 331.0Q290.0 336.0 281.0 333.0Q272.0 330.0 200.0 330.0Q128.0 330.0 119.0 333.0Q110.0 336.0 105.0 331.0Q100.0 326.0 92.0 328.0Q84.0 330.0 79.0 324.0Q74.0 318.0 68.1 314.0Q62.2 310.0 65.8 304.5Q69.5 299.0 73.6 293.5Q77.8 288.0 78.8 282.5Q79.8 277.0 77.4 271.5Q75.0 266.0 72.8 260.5Q70.5 255.0 71.7 249.5Q72.8 244.0 77.1 238.5Q81.3 233.0 84.8 227.5Q88.3 222.0 88.2 216.5Q88.0 211.0 85.2 205.5Q82.5 200.0 81.0 194.5Q79.5 189.0 83.7 183.5Q88.0 178.0 88.2 173.4Z"/>
+            <!-- jacket -->
+            <path fill="#efe7d6" d="M60 400c4-62 44-92 98-104l42 26 42-26c54 12 94 42 98 104z"/>
+            
+            
+            <!-- neck -->
+            
+            
+            
+            <path fill="none" stroke="#e3ad86" stroke-width="0" d=""/>
+            <path fill="#e3ad86" d="M172 250h56v70h-56z"/>
+            <path fill="#1f1f22" d="M156 302c12 20 76 20 88 0l6 98h-100z"/>
+            <path fill="#e2d7c0" d="M156 298l-16 10 34 92h10zM244 298l16 10-34 92h-10z"/>
+            <!-- face -->
+            <path fill="#f1c4a0" d="M124 182c0-54 34-90 76-90s76 36 76 90c0 56-32 96-76 96s-76-40-76-96z"/>
+            <!-- beard -->
+            <path fill="#4a2e1d" opacity=".62" d="M126 196C127 246 158 279 200 279S273 246 274 196C268 228 256 246 238 252C226 262 214 266 200 266S174 262 162 252C144 246 132 228 126 196Z"/>
+            <path fill="#4a2e1d" opacity=".62" d="M190 258Q200 254 210 258L208 266Q200 268 192 266Z"/>
+                <!-- mustache -->
+            <path fill="#4a2e1d" opacity=".8" d="M174 240C182 230 192 228 200 232C208 228 218 230 226 240C216 236 208 236 200 238C192 236 184 236 174 240Z"/>
+            <!-- smile -->
+            <path fill="none" stroke="#7a3b2a" stroke-width="4" stroke-linecap="round" d="M185 249c9 7 21 7 30 0"/>
+            <!-- cheeks -->
+            <ellipse cx="152" cy="214" rx="13" ry="8" fill="#f29b86" opacity=".45"/>
+            <ellipse cx="248" cy="214" rx="13" ry="8" fill="#f29b86" opacity=".45"/>
+            <!-- nose -->
+            <path fill="none" stroke="#c98a66" stroke-width="4" stroke-linecap="round" d="M200 196v18c0 4-4 6-8 5"/>
+            <!-- eyes -->
+            <g class="eyes" fill="#2a1c14">
+              <ellipse cx="170" cy="187" rx="7.5" ry="9"/>
+              <ellipse cx="230" cy="187" rx="7.5" ry="9"/>
+              <circle cx="172.5" cy="183" r="2.2" fill="#fff"/>
+              <circle cx="232.5" cy="183" r="2.2" fill="#fff"/>
+            </g>
+            <!-- brows -->
+            <path fill="#3b2416" d="M148 160c8-8 26-10 38-4l-2 7c-12-3-24-2-34 3zM252 160c-8-8-26-10-38-4l2 7c12-3 24-2 34 3z"/>
+            <!-- glasses -->
+            <g fill="#f6b247" fill-opacity=".45" stroke="#2a1c14" stroke-width="5" stroke-linejoin="round">
+              <rect x="140" y="166" width="52" height="40" rx="12"/>
+              <rect x="208" y="166" width="52" height="40" rx="12"/>
+            </g>
+            <path fill="none" stroke="#2a1c14" stroke-width="5" d="M192 182c5-4 11-4 16 0M140 178l-12-4M260 178l12-4"/>
+            <path fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="4" stroke-linecap="round" d="M150 176l8-6M218 176l8-6"/>
+            <!-- front hair: middle part, waves over forehead and down the sides -->
+            <path fill="#3b2416" d="M200 82c-50 0-84 32-86 86-1 30 6 52 0 78-4 16-14 24-10 32 14-4 26-18 30-34 6-24-2-48 2-76 4-30 22-50 46-60 8-4 14-10 18-18 4 8 10 14 18 18 24 10 42 30 46 60 4 28-4 52 2 76 4 16 16 30 30 34 4-8-6-16-10-32-6-26 1-48 0-78-2-54-36-86-86-86z"/>
+            <path fill="none" stroke="#5a3826" stroke-width="5" stroke-linecap="round" d="M190 98c-26 8-48 30-54 64M210 98c26 8 48 30 54 64M120 200c-2 20 0 38-8 58M280 200c2 20 0 38 8 58M98 260c-6 12-6 22 2 30M302 260c6 12 6 22-2 30M178 92c-20 10-30 24-34 40M222 92c20 10 30 24 34 40M108 150c-6 20 4 34-2 54M292 150c6 20-4 34 2 54"/>
+          </g>
+        </svg>
+        </div>
+        <div class="hero-text">
+          <p class="hi" data-i18n="hero.hi">Hi, I'm</p>
+          <h1>Buğrahan Sürücü</h1>
+          <p class="role" data-i18n="hero.role">DevOps Engineer in Istanbul</p>
+          <p class="lede" data-i18n="hero.lede">I carry releases from commit to production and keep the road clear: Jenkins pipelines, artifact management, containers and cloud infrastructure, and lately agents that run infrastructure for you.</p>
+          <p class="hero-actions">
+            <a class="btn btn-solid" href="#contact" data-i18n="hero.cta">Get in touch</a>
+            <a class="btn" href="Bugrahan_Surucu_cv.pdf" data-i18n="hero.cv">Download CV</a>
+          </p>
+        </div>
+      </div>
 
       <figure class="builds" aria-labelledby="builds-cap">
         <div class="build build-ga">
@@ -63,7 +136,7 @@
             </ul>
           </div>
         </li>
-        <li class="stage passed">
+        <li class="stage">
           <div class="when"><span data-i18n="work.intern.when">Oct 2024 to Jan 2025</span></div>
           <div class="what">
             <h3><span data-i18n="work.intern.role">DevOps Engineer Intern</span>, <span class="org">Orion Innovation</span></h3>
@@ -75,7 +148,7 @@
             </ul>
           </div>
         </li>
-        <li class="stage passed">
+        <li class="stage">
           <div class="when"><span data-i18n="work.koc.when">Feb to Mar 2024</span></div>
           <div class="what">
             <h3><span data-i18n="work.koc.role">System Engineer Intern</span>, <span class="org" data-i18n="work.koc.org">Kocasinan Municipality</span></h3>
@@ -85,8 +158,8 @@
             </ul>
           </div>
         </li>
-        <li class="stage passed">
-          <div class="when">2018 – 2024</div>
+        <li class="stage">
+          <div class="when"><span data-i18n="edu.when">2018 to 2024</span></div>
           <div class="what">
             <h3><span data-i18n="edu.deg">B.Sc. Computer Engineering</span>, <span class="org" data-i18n="edu.uni">Erciyes University</span></h3>
             <p class="where">Kayseri</p>
@@ -101,41 +174,35 @@
     <section class="block" id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h" data-i18n="projects.h">Projects</h2>
 
-      <article class="project feature">
-        <div class="project-head">
+      <div class="projects">
+        <article class="project">
           <h3>Orbitron</h3>
           <p class="tagline" data-i18n="orb.tag">Infrastructure agents that show their work.</p>
-        </div>
-        <p data-i18n="orb.p1">Point Orbitron at a Git repository. It reads the code, writes a Dockerfile, OpenTofu for AWS, Google Cloud or Azure, and a GitHub Actions workflow, scans and prices them with real tools, waits for a person before production, then builds the app, runs it and keeps it answering.</p>
+          <p data-i18n="orb.p1">Point Orbitron at a Git repository. It reads the code, writes a Dockerfile, OpenTofu for AWS, Google Cloud or Azure, and a GitHub Actions workflow, scans and prices them with real tools, waits for a person before production, then builds the app, runs it and keeps it answering.</p>
 
-        <ol class="pipeline">
-          <li data-i18n="orb.s1">Analyze</li>
-          <li data-i18n="orb.s2">Generate</li>
-          <li data-i18n="orb.s3">Validate and scan</li>
-          <li data-i18n="orb.s4">Cost and budget</li>
-          <li class="held" data-i18n="orb.s5">Approval</li>
-          <li data-i18n="orb.s6">Provision</li>
-          <li data-i18n="orb.s7">Build, run, probe</li>
-        </ol>
+          <ol class="pipeline">
+            <li data-i18n="orb.s1">Analyze</li>
+            <li data-i18n="orb.s2">Generate</li>
+            <li data-i18n="orb.s3">Validate and scan</li>
+            <li data-i18n="orb.s4">Cost and budget</li>
+            <li class="held" data-i18n="orb.s5">Approval</li>
+            <li data-i18n="orb.s6">Provision</li>
+            <li data-i18n="orb.s7">Build, run, probe</li>
+          </ol>
 
-        <p data-i18n="orb.p2">After release, a watcher probes every app. Two failed checks open an incident: it restarts the container, raises the memory limit after an out-of-memory kill, then rolls back to the last healthy image. Every result is marked as real, not run, or held, so nothing is invented.</p>
-        <p class="stack">NestJS 11, Next.js 16, PostgreSQL, Redis, Socket.IO, Docker, OpenTofu, Checkov, Hadolint, Prometheus, Grafana, Helm, GitHub Actions</p>
-        <p class="links">
-          <a href="https://github.com/bugrasurucu/autonomous-devops-platform" data-i18n="orb.link">Source on GitHub</a>
-        </p>
-      </article>
+          <p data-i18n="orb.p2">After release, a watcher probes every app. Two failed checks open an incident: it restarts the container, raises the memory limit after an out-of-memory kill, then rolls back to the last healthy image. Every result is marked as real, not run, or held, so nothing is invented.</p>
+          <p class="stack">NestJS 11, Next.js 16, PostgreSQL, Redis, Socket.IO, Docker, OpenTofu, Checkov, Hadolint, Prometheus, Grafana, Helm, GitHub Actions</p>
+          <p class="links"><a href="https://github.com/bugrasurucu/autonomous-devops-platform" data-i18n="orb.link">Source on GitHub</a></p>
+        </article>
 
-      <article class="project">
-        <div class="project-head">
+        <article class="project">
           <h3>Saas-Soc</h3>
           <p class="tagline" data-i18n="soc.tag">Autonomous security operations for managed security providers.</p>
-        </div>
-        <p data-i18n="soc.p1">A SOC analysis platform that triages alerts with bounded, explainable AI reasoning. Alerts from several SIEMs are normalized to OCSF, investigated by a FastAPI engine and passed to TheHive or Jira. Read-only MCP servers give the agent Wazuh, threat intelligence and ClickHouse. It ships through GHCR to a kind staging cluster with smoke tests, then to a gated production deploy.</p>
-        <p class="stack">Next.js, FastAPI, RabbitMQ, MCP, Kubernetes (Kustomize), Docker Compose, GitHub Actions</p>
-        <p class="links">
-          <a href="https://bugrasurucu.github.io/Saas-Soc/" data-i18n="soc.link">Architecture docs and ADRs</a>
-        </p>
-      </article>
+          <p data-i18n="soc.p1">A SOC analysis platform that triages alerts with bounded, explainable AI reasoning. Alerts from several SIEMs are normalized to OCSF, investigated by a FastAPI engine and passed to TheHive or Jira. Read-only MCP servers give the agent Wazuh, threat intelligence and ClickHouse. It ships through GHCR to a kind staging cluster with smoke tests, then to a gated production deploy.</p>
+          <p class="stack">Next.js, FastAPI, RabbitMQ, MCP, Kubernetes (Kustomize), Docker Compose, GitHub Actions</p>
+          <p class="links"><a href="https://bugrasurucu.github.io/Saas-Soc/" data-i18n="soc.link">Architecture docs and ADRs</a></p>
+        </article>
+      </div>
     </section>
 
     <section class="block" id="skills" aria-labelledby="skills-h">
@@ -149,20 +216,40 @@
       </dl>
     </section>
 
+    <section class="block" id="writing" aria-labelledby="writing-h">
+      <h2 id="writing-h" data-i18n="writing.h">Writing</h2>
+      <div>
+        <ul class="posts" id="posts">
+          <li class="post">
+            <a href="https://medium.com/@bugrasurucu/bulut-bili%C5%9Fim-nedir-8fdbfb1193c5" lang="tr">
+              <span class="post-title">Bulut Bilişim Nedir?</span>
+              <span class="post-sum">Bulut bilişimin tarihi, genel, özel ve hibrit bulut, IaaS, PaaS ve SaaS modelleri, avantajları ve riskleri.</span>
+            </a>
+            <time datetime="2024-08-21">21.08.2024</time>
+          </li>
+        </ul>
+        <p class="links"><a href="https://medium.com/@bugrasurucu" data-i18n="writing.all">All posts on Medium</a></p>
+      </div>
+    </section>
+
     <section class="block contact" id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h" data-i18n="contact.h">Contact</h2>
-      <p class="contact-line" data-i18n="contact.p">Hiring for DevOps or platform work, or want to talk about pipelines? Write to me.</p>
-      <ul class="contact-list">
-        <li><a href="mailto:bugrasurucu.dev@gmail.com">bugrasurucu.dev@gmail.com</a></li>
-        <li><a href="https://www.linkedin.com/in/bugrahansurucu">LinkedIn</a></li>
-        <li><a href="https://github.com/bugrasurucu">GitHub</a></li>
-        <li><a href="Bugrahan_Surucu_cv.pdf" data-i18n="contact.cv">CV (PDF)</a></li>
-      </ul>
+      <div>
+        <p class="contact-line" data-i18n="contact.p">Hiring for DevOps or platform work, or want to talk about pipelines? Write to me.</p>
+        <p class="contact-mail"><a href="mailto:bugrasurucu.dev@gmail.com">bugrasurucu.dev@gmail.com</a></p>
+        <ul class="contact-list">
+          <li><a href="https://www.linkedin.com/in/bugrahansurucu">LinkedIn</a></li>
+          <li><a href="https://github.com/bugrasurucu">GitHub</a></li>
+          <li><a href="https://medium.com/@bugrasurucu">Medium</a></li>
+          <li><a href="Bugrahan_Surucu_cv.pdf" data-i18n="contact.cv">CV (PDF)</a></li>
+        </ul>
+      </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p data-i18n="foot">Static HTML and CSS, deployed by a GitHub Actions workflow.</p>
+    <p>© 2026 Buğrahan Sürücü</p>
+    <p class="foot-meta" data-i18n="foot.meta">Static HTML and CSS, deployed by GitHub Actions.</p>
   </footer>
 
   <script src="main.js"></script>

@@ -4,8 +4,13 @@ const tr = {
   "nav.work": "Deneyim",
   "nav.projects": "Projeler",
   "nav.skills": "Yetenekler",
+  "nav.writing": "Yazılar",
   "nav.contact": "İletişim",
-  "hero.lede": "İstanbul'da DevOps mühendisiyim. Build'leri hızlandırıp sürümleri sakinleştiriyorum: Jenkins pipeline'ları, artifact yönetimi, container'lar, bulut altyapısı ve son zamanlarda altyapıyı sizin yerinize yöneten ajanlar.",
+  "hero.hi": "Merhaba, ben",
+  "hero.role": "İstanbul'da DevOps mühendisiyim",
+  "hero.lede": "Sürümleri commit'ten production'a taşıyor, yolu açık tutuyorum: Jenkins pipeline'ları, artifact yönetimi, container'lar, bulut altyapısı ve son zamanlarda altyapıyı sizin yerinize yöneten ajanlar.",
+  "hero.cta": "İletişime geç",
+  "hero.cv": "Özgeçmişi indir",
   "hero.ga": "GA sürüm build'i",
   "hero.standalone": "Standalone build",
   "hero.cap": "Orion Innovation'da aşamaları yeniden düzenleyip gereksiz adımları kaldırarak ve tekrar kullanılabilir script'ler yazarak kısalttığım build süreleri.",
@@ -24,6 +29,7 @@ const tr = {
   "work.koc.role": "Sistem Mühendisi Stajyer",
   "work.koc.org": "Kocasinan Belediyesi",
   "work.k1": "İç servisler için VMware ve Hyper-V sanallaştırması kurdum; Linux ve Windows sunucuları ile ağın ayakta kalmasını sağladım.",
+  "edu.when": "2018 – 2024",
   "edu.deg": "Bilgisayar Mühendisliği Lisans",
   "edu.uni": "Erciyes Üniversitesi",
   "edu.huawei": "Huawei Cloud Acceleration Programı: VPC tasarımı, ECS yönetimi ve bulut güvenliği.",
@@ -48,10 +54,12 @@ const tr = {
   "sk.obs": "İzleme ve kalite",
   "sk.sys": "Sistemler",
   "sk.dev": "Kod ve yapay zekâ",
+  "writing.h": "Yazılar",
+  "writing.all": "Medium'daki tüm yazılar",
   "contact.h": "İletişim",
   "contact.p": "DevOps ya da platform ekibine birini mi arıyorsunuz, pipeline'lar üzerine konuşmak mı istiyorsunuz? Yazın.",
   "contact.cv": "Özgeçmiş (PDF)",
-  "foot": "Statik HTML ve CSS, bir GitHub Actions workflow'u ile yayınlanıyor."
+  "foot.meta": "Statik HTML ve CSS, GitHub Actions ile yayınlanıyor."
 };
 
 const nodes = [...document.querySelectorAll("[data-i18n]")];
@@ -68,10 +76,53 @@ function setLang(lang) {
   button.textContent = lang === "tr" ? "EN" : "TR";
   button.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçe'ye geç");
   localStorage.setItem("lang", lang);
+  renderDates();
 }
 
 button.addEventListener("click", () => setLang(document.documentElement.lang === "tr" ? "en" : "tr"));
 
+// Medium posts. writing.json is refreshed from the Medium RSS feed by the
+// deploy workflow every day; the post already in the HTML is the fallback.
+function renderDates() {
+  const locale = document.documentElement.lang === "tr" ? "tr-TR" : "en-GB";
+  document.querySelectorAll("#posts time").forEach((t) => {
+    const d = new Date(t.getAttribute("datetime") + "T12:00:00Z");
+    if (!isNaN(d)) t.textContent = d.toLocaleDateString(locale, { day: "numeric", month: "short", year: "numeric" });
+  });
+}
+
+function postItem(p) {
+  const li = document.createElement("li");
+  li.className = "post";
+  const a = document.createElement("a");
+  a.href = p.link;
+  if (p.lang) a.lang = p.lang;
+  const title = document.createElement("span");
+  title.className = "post-title";
+  title.textContent = p.title;
+  a.append(title);
+  if (p.summary) {
+    const sum = document.createElement("span");
+    sum.className = "post-sum";
+    sum.textContent = p.summary;
+    a.append(sum);
+  }
+  const time = document.createElement("time");
+  time.setAttribute("datetime", p.date);
+  li.append(a, time);
+  return li;
+}
+
+fetch("writing.json", { cache: "no-cache" })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((data) => {
+    const posts = (data && data.posts || []).filter((p) => /^https:\/\//.test(p.link)).slice(0, 6);
+    if (!posts.length) return;
+    document.getElementById("posts").replaceChildren(...posts.map(postItem));
+    renderDates();
+  })
+  .catch(() => {});
+
 const saved = localStorage.getItem("lang");
 const initial = saved || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en");
-if (initial === "tr") setLang("tr");
+if (initial === "tr") setLang("tr"); else renderDates();
