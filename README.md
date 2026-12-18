@@ -40,3 +40,7 @@ Sayfadaki avatar `index.html` içinde çizilmiş, takım elbiseli küçük bir o
 ## Medium yazıları
 
 "Yazılar" bölümü `writing.json` dosyasından gelir. Yayın workflow'u her gün 06:00 UTC'de ve her push'ta `scripts/medium.mjs` ile https://medium.com/feed/@bugrasurucu adresini okuyup bu dosyayı yeniler. Medium'a ulaşılamazsa repodaki `writing.json` kullanılır, sayfadaki HTML'de de en son yazı yedek olarak durur.
+
+## İkonlar
+
+Yetenekler ızgarasındaki logolar [Simple Icons](https://simpleicons.org) setinden (CC0), `images/icons/` içinde. Markalar sahiplerine aittir. AWS ve OpenAI logoları Simple Icons'ta artık yok, bu yüzden AWS yazıyla gösteriliyor.

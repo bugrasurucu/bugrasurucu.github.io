@@ -290,3 +290,193 @@ const term = (() => {
   button.addEventListener("click", greet);
   return { run };
 })();
+
+// ---------- Design layer: buddy, pipeline timeline, tilt cards, cursor, sparks ----------
+document.documentElement.classList.add("js");
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const isTR = () => document.documentElement.lang === "tr";
+
+// Pipeline timeline: each stage turns green as it scrolls into view.
+(() => {
+  const stages = [...document.querySelectorAll(".timeline .stage")];
+  stages.forEach((li) => {
+    const fill = document.createElement("span");
+    fill.className = "track-fill";
+    li.prepend(fill);
+    const h3 = li.querySelector("h3");
+    if (h3) {
+      const tag = document.createElement("span");
+      tag.className = "stage-status";
+      tag.dataset.running = li.classList.contains("running") ? "1" : "";
+      h3.append(tag);
+    }
+  });
+  const labelStatus = () => document.querySelectorAll(".stage-status").forEach((t) => {
+    t.textContent = t.dataset.running ? (isTR() ? "çalışıyor" : "running") : (isTR() ? "başarılı" : "passed");
+  });
+  labelStatus();
+  button.addEventListener("click", labelStatus);
+  if (reduceMotion.matches || !("IntersectionObserver" in window)) { stages.forEach((s) => s.classList.add("passed")); return; }
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("passed"); io.unobserve(e.target); }
+  }), { rootMargin: "0px 0px -35% 0px" });
+  stages.forEach((s) => io.observe(s));
+})();
+
+// Project cards: tilt toward the pointer, technology chips appear.
+(() => {
+  document.querySelectorAll(".project.tilt").forEach((card) => {
+    const stack = card.querySelector(".stack");
+    if (stack) {
+      const ul = document.createElement("ul");
+      ul.className = "chips";
+      stack.textContent.split(",").map((t) => t.trim()).filter(Boolean).forEach((t, i) => {
+        const li = document.createElement("li");
+        li.textContent = t; li.style.setProperty("--i", i);
+        ul.append(li);
+      });
+      stack.after(ul);
+    }
+    const fine = matchMedia("(hover: hover) and (pointer: fine)");
+    card.addEventListener("pointermove", (e) => {
+      if (reduceMotion.matches || !fine.matches) return;
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
+      card.style.setProperty("--rx", `${(0.5 - y) * 6}deg`);
+      card.style.setProperty("--mx", `${x * 100}%`);
+      card.style.setProperty("--my", `${y * 100}%`);
+      card.classList.add("is-tilting");
+    });
+    card.addEventListener("pointerleave", () => {
+      card.classList.remove("is-tilting");
+      card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
+    });
+    card.addEventListener("click", () => card.classList.toggle("chips-on"));
+  });
+})();
+
+// Buddy: a small copy of the figure that follows you and changes pose by section.
+(() => {
+  const buddy = document.getElementById("buddy");
+  const src = document.querySelector(".hero .avatar");
+  if (!buddy || !src) return;
+  const svg = src.cloneNode(true);
+  svg.removeAttribute("aria-labelledby"); svg.removeAttribute("role");
+  svg.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  svg.querySelectorAll("title").forEach((n) => n.remove());
+  const NS = "http://www.w3.org/2000/svg";
+  const add = (parent, markup) => {
+    const g = document.createElementNS(NS, "g");
+    g.innerHTML = markup;
+    parent.append(...g.childNodes);
+  };
+  const headInner = svg.querySelector(".head > g") || svg.querySelector(".head");
+  add(headInner, `
+    <g class="prop p-hardhat"><path fill="#f6b247" d="M92 70C92 26 228 26 228 70Z"/><path fill="#d9902a" d="M84 66H236C240 66 242 70 240 74H80C78 70 80 66 84 66Z"/><path fill="#d9902a" d="M152 30H168V66H152Z"/></g>
+    <g class="prop p-headset"><path fill="none" stroke="#1d1b1f" stroke-width="8" stroke-linecap="round" d="M104 108C104 44 216 44 216 108"/><rect x="94" y="100" width="18" height="34" rx="7" fill="#1d1b1f"/><rect x="208" y="100" width="18" height="34" rx="7" fill="#1d1b1f"/><path fill="none" stroke="#1d1b1f" stroke-width="4" stroke-linecap="round" d="M216 132C214 150 196 156 182 154"/><circle cx="180" cy="154" r="5" fill="#1d1b1f"/></g>`);
+  add(svg.querySelector(".fig"), `
+    <g class="prop p-laptop"><path fill="#c9ced6" d="M108 210H212L206 262H114Z"/><path fill="#9aa1ad" d="M114 214H206L201 258H119Z"/><circle cx="160" cy="236" r="6" fill="#f6b247"/><path fill="#dfe3e8" d="M96 262H224C226 262 228 264 226 268L222 274H98L94 268C92 264 94 262 96 262Z"/></g>`);
+  add(svg.querySelector(".arm-wave"), `
+    <g class="prop p-pencil"><path fill="#f6b247" d="M228 262L268 300L262 306L222 268Z"/><path fill="#f2c9a0" d="M268 300L276 314L262 306Z"/><path fill="#ef6b5b" d="M222 268L228 262L222 256L216 262Z"/></g>`);
+  buddy.prepend(svg);
+  const bubble = document.getElementById("buddy-bubble");
+
+  const poses = { focus: "laptop", work: "laptop", projects: "hardhat", skills: "hardhat", terminal: "headset", writing: "pencil", contact: "wave" };
+  const lines = {
+    laptop: ["Building pipelines…", "Pipeline kuruyorum…"],
+    hardhat: ["Under construction 🚧", "Yapım aşamasında 🚧"],
+    headset: ["Type help ↓", "help yaz ↓"],
+    pencil: ["Writing things down", "Not alıyorum"],
+    wave: ["Say hi!", "Selam ver!"],
+    bye: ["See you! 👋", "Görüşürüz! 👋"],
+  };
+  let pose = "", bubbleTimer;
+  const say = (key, ms = 2200) => {
+    bubble.textContent = lines[key][isTR() ? 1 : 0];
+    bubble.classList.add("is-on");
+    clearTimeout(bubbleTimer);
+    if (ms) bubbleTimer = setTimeout(() => bubble.classList.remove("is-on"), ms);
+  };
+  const hop = () => {
+    if (reduceMotion.matches) return;
+    buddy.classList.remove("is-hopping"); void buddy.offsetWidth; buddy.classList.add("is-hopping");
+  };
+  const setPose = (p, talk = true) => {
+    if (p === pose) return;
+    pose = p; buddy.dataset.pose = p;
+    hop();
+    if (talk) say(p);
+  };
+  buddy.addEventListener("animationend", (e) => { if (e.animationName === "hop") buddy.classList.remove("is-hopping"); });
+  buddy.addEventListener("click", () => { hop(); say(pose === "bye" ? "bye" : pose || "wave"); });
+
+  if (!("IntersectionObserver" in window)) return;
+  const hero = document.querySelector(".hero");
+  new IntersectionObserver(([e]) => buddy.classList.toggle("is-on", !e.isIntersecting), { threshold: 0.15 }).observe(hero);
+
+  let footerOn = false;
+  const sections = Object.keys(poses).map((id) => document.getElementById(id)).filter(Boolean);
+  const visible = new Map();
+  const pick = () => {
+    if (footerOn) return;
+    let best = null, bestRatio = 0;
+    visible.forEach((ratio, el) => { if (ratio > bestRatio) { best = el; bestRatio = ratio; } });
+    if (best) setPose(poses[best.id]);
+  };
+  const sectionIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) visible.set(e.target, e.intersectionRatio); else visible.delete(e.target); });
+    pick();
+  }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1], rootMargin: "-20% 0px -20% 0px" });
+  sections.forEach((s) => sectionIO.observe(s));
+
+  new IntersectionObserver(([e]) => {
+    footerOn = e.isIntersecting;
+    if (footerOn) { pose = ""; buddy.dataset.pose = "wave"; hop(); say("bye", 0); }
+    else { bubble.classList.remove("is-on"); pick(); }
+  }, { threshold: 0.6 }).observe(document.getElementById("foot"));
+})();
+
+// Custom cursor for mouse users: a dot and a ring that grows over things you can press.
+(() => {
+  const fine = matchMedia("(hover: hover) and (pointer: fine)");
+  if (!fine.matches || reduceMotion.matches) return;
+  const dot = document.querySelector(".cursor-dot"), ring = document.querySelector(".cursor-ring");
+  let x = -100, y = -100, rx = x, ry = y, started = false;
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse") return;
+    x = e.clientX; y = e.clientY;
+    dot.style.transform = `translate(${x}px, ${y}px)`;
+    if (!started) { started = true; rx = x; ry = y; document.documentElement.classList.add("has-cursor"); loop(); }
+    const hot = e.target.closest("a, button, .tile, .project.tilt, #avatar, .buddy, input");
+    ring.classList.toggle("is-hot", !!hot);
+  });
+  addEventListener("pointerdown", () => ring.classList.add("is-down"));
+  addEventListener("pointerup", () => ring.classList.remove("is-down"));
+  document.addEventListener("mouseleave", () => document.documentElement.classList.remove("has-cursor"));
+  document.addEventListener("mouseenter", () => started && document.documentElement.classList.add("has-cursor"));
+  function loop() {
+    rx += (x - rx) * 0.2; ry += (y - ry) * 0.2;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(loop);
+  }
+})();
+
+// Buttons: a small burst of amber and sky sparks on press.
+document.addEventListener("click", (e) => {
+  const b = e.target.closest(".btn, .term-chips button, .term-run, .lang, .theme");
+  if (!b || reduceMotion.matches) return;
+  const colors = ["#f6b247", "#cfe3f3", "#ef6b5b", "#6cc28a"];
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("span");
+    s.className = "spark";
+    const a = (Math.PI * 2 * i) / 12 + Math.random() * 0.4, d = 28 + Math.random() * 30;
+    s.style.left = `${e.clientX}px`; s.style.top = `${e.clientY}px`;
+    s.style.background = colors[i % colors.length];
+    s.style.setProperty("--dx", `${Math.cos(a) * d}px`);
+    s.style.setProperty("--dy", `${Math.sin(a) * d}px`);
+    s.style.setProperty("--rot", `${Math.random() * 360}deg`);
+    document.body.append(s);
+    s.addEventListener("animationend", () => s.remove());
+  }
+});

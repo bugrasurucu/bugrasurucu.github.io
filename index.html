@@ -60,7 +60,7 @@
         <svg class="avatar" viewBox="0 0 320 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="av-t">
           <title id="av-t">Buğrahan Sürücü as a little toy figure in a suit, waving</title>
           <!-- stage -->
-          <circle class="stage" cx="160" cy="236" r="150" fill="#e8f1f9"/>
+          <circle class="stage-disc" cx="160" cy="236" r="150" fill="#e8f1f9"/>
           <ellipse class="fig-shadow" cx="160" cy="418" rx="76" ry="9" fill="#2a1c14" opacity=".16"/>
 
           <g class="fig">
@@ -242,7 +242,7 @@
       <h2 id="projects-h" data-i18n="projects.h">Projects</h2>
 
       <div class="projects">
-        <article class="project">
+        <article class="project tilt">
           <h3>Orbitron</h3>
           <p class="tagline" data-i18n="orb.tag">Infrastructure agents that show their work.</p>
           <p data-i18n="orb.p1">Point Orbitron at a Git repository. It reads the code, writes a Dockerfile, OpenTofu for AWS, Google Cloud or Azure, and a GitHub Actions workflow, scans and prices them with real tools, waits for a person before production, then builds the app, runs it and keeps it answering.</p>
@@ -267,7 +267,7 @@
           <p class="links"><a href="https://github.com/bugrasurucu/autonomous-devops-platform" data-i18n="orb.link">Source on GitHub</a></p>
         </article>
 
-        <article class="project">
+        <article class="project tilt">
           <h3>Saas-Soc</h3>
           <p class="tagline" data-i18n="soc.tag">Autonomous security operations for managed security providers.</p>
           <p data-i18n="soc.p1">A SOC analysis platform that triages alerts with bounded, explainable AI reasoning. Alerts from several SIEMs are normalized to OCSF, investigated by a FastAPI engine and passed to TheHive or Jira. Read-only MCP servers give the agent Wazuh, threat intelligence and ClickHouse. It ships through GHCR to a kind staging cluster with smoke tests, then to a gated production deploy.</p>
@@ -279,6 +279,32 @@
 
     <section class="block" id="skills" aria-labelledby="skills-h">
       <h2 id="skills-h" data-i18n="skills.h">Skills</h2>
+      <ul class="tiles">
+          <li class="tile" style="--brand:#D24939;--i:0"><span class="tile-icon" style="--icon:url(images/icons/jenkins.svg)" aria-hidden="true"></span><span class="tile-name">Jenkins</span></li>
+          <li class="tile" style="--brand:#2088FF;--i:1"><span class="tile-icon" style="--icon:url(images/icons/githubactions.svg)" aria-hidden="true"></span><span class="tile-name">GitHub Actions</span></li>
+          <li class="tile" style="--brand:#6172FF;--i:2"><span class="tile-icon" style="--icon:url(images/icons/docker.svg)" aria-hidden="true"></span><span class="tile-name">Docker</span></li>
+          <li class="tile" style="--brand:#326CE5;--i:3"><span class="tile-icon" style="--icon:url(images/icons/kubernetes.svg)" aria-hidden="true"></span><span class="tile-name">Kubernetes</span></li>
+          <li class="tile" style="--brand:#844FBA;--i:4"><span class="tile-icon" style="--icon:url(images/icons/terraform.svg)" aria-hidden="true"></span><span class="tile-name">Terraform</span></li>
+          <li class="tile" style="--brand:#EE0000;--i:5"><span class="tile-icon" style="--icon:url(images/icons/ansible.svg)" aria-hidden="true"></span><span class="tile-name">Ansible</span></li>
+          <li class="tile" style="--brand:#FF9900;--i:6"><span class="tile-icon tile-text" aria-hidden="true">aws</span><span class="tile-name">AWS</span></li>
+          <li class="tile" style="--brand:#FF0000;--i:7"><span class="tile-icon" style="--icon:url(images/icons/huawei.svg)" aria-hidden="true"></span><span class="tile-name">Huawei Cloud</span></li>
+          <li class="tile" style="--brand:#E6522C;--i:8"><span class="tile-icon" style="--icon:url(images/icons/prometheus.svg)" aria-hidden="true"></span><span class="tile-name">Prometheus</span></li>
+          <li class="tile" style="--brand:#F46800;--i:9"><span class="tile-icon" style="--icon:url(images/icons/grafana.svg)" aria-hidden="true"></span><span class="tile-name">Grafana</span></li>
+          <li class="tile" style="--brand:#FCC624;--i:10"><span class="tile-icon" style="--icon:url(images/icons/linux.svg)" aria-hidden="true"></span><span class="tile-name">Linux</span></li>
+          <li class="tile" style="--brand:#EE0000;--i:11"><span class="tile-icon" style="--icon:url(images/icons/redhat.svg)" aria-hidden="true"></span><span class="tile-name">Red Hat</span></li>
+          <li class="tile" style="--brand:#E95420;--i:12"><span class="tile-icon" style="--icon:url(images/icons/ubuntu.svg)" aria-hidden="true"></span><span class="tile-name">Ubuntu</span></li>
+          <li class="tile" style="--brand:#607078;--i:13"><span class="tile-icon" style="--icon:url(images/icons/vmware.svg)" aria-hidden="true"></span><span class="tile-name">VMware</span></li>
+          <li class="tile" style="--brand:#F03C2E;--i:14"><span class="tile-icon" style="--icon:url(images/icons/git.svg)" aria-hidden="true"></span><span class="tile-name">Git</span></li>
+          <li class="tile" style="--brand:#0052CC;--i:15"><span class="tile-icon" style="--icon:url(images/icons/bitbucket.svg)" aria-hidden="true"></span><span class="tile-name">Bitbucket</span></li>
+          <li class="tile" style="--brand:#3776AB;--i:16"><span class="tile-icon" style="--icon:url(images/icons/python.svg)" aria-hidden="true"></span><span class="tile-name">Python</span></li>
+          <li class="tile" style="--brand:#3178C6;--i:17"><span class="tile-icon" style="--icon:url(images/icons/typescript.svg)" aria-hidden="true"></span><span class="tile-name">TypeScript</span></li>
+          <li class="tile" style="--brand:#4169E1;--i:18"><span class="tile-icon" style="--icon:url(images/icons/postgresql.svg)" aria-hidden="true"></span><span class="tile-name">PostgreSQL</span></li>
+          <li class="tile" style="--brand:#FF4438;--i:19"><span class="tile-icon" style="--icon:url(images/icons/redis.svg)" aria-hidden="true"></span><span class="tile-name">Redis</span></li>
+          <li class="tile" style="--brand:#FF6600;--i:20"><span class="tile-icon" style="--icon:url(images/icons/rabbitmq.svg)" aria-hidden="true"></span><span class="tile-name">RabbitMQ</span></li>
+          <li class="tile" style="--brand:#D97757;--i:21"><span class="tile-icon" style="--icon:url(images/icons/claude.svg)" aria-hidden="true"></span><span class="tile-name">Claude</span></li>
+          <li class="tile" style="--brand:#8E75B2;--i:22"><span class="tile-icon" style="--icon:url(images/icons/googlegemini.svg)" aria-hidden="true"></span><span class="tile-name">Gemini</span></li>
+          <li class="tile" style="--brand:#8a8a8a;--i:23"><span class="tile-icon" style="--icon:url(images/icons/ollama.svg)" aria-hidden="true"></span><span class="tile-name">Ollama</span></li>
+      </ul>
       <dl class="skills">
         <div><dt data-i18n="sk.ai">AI and agents</dt><dd>Agentic AI, multi-agent systems, MCP, LLM APIs (Claude, Gemini, OpenAI, Ollama), Claude Code</dd></div>
         <div><dt data-i18n="sk.cicd">CI/CD and automation</dt><dd>Jenkins, GitHub Actions, Ansible, Terraform, Shell scripting, JFrog Artifactory</dd></div>
@@ -338,11 +364,16 @@
     </section>
   </main>
 
-  <footer class="foot">
+  <footer class="foot" id="foot">
     <p>© 2026 Buğrahan Sürücü</p>
     <p class="foot-meta" data-i18n="foot.meta">Static HTML and CSS, deployed by GitHub Actions.</p>
   </footer>
 
+  <div class="buddy" id="buddy" aria-hidden="true">
+    <span class="buddy-bubble" id="buddy-bubble"></span>
+  </div>
+  <div class="cursor-dot" aria-hidden="true"></div>
+  <div class="cursor-ring" aria-hidden="true"></div>
   <script src="main.js"></script>
 </body>
 </html>
