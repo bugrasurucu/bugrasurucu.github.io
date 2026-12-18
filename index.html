@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buğrahan Sürücü · DevOps Engineer</title>
+  <meta name="description" content="Buğrahan Sürücü, DevOps Engineer in Istanbul. CI/CD pipelines, Jenkins, Docker, Kubernetes, AWS and agentic AI for infrastructure.">
+  <meta property="og:title" content="Buğrahan Sürücü · DevOps Engineer">
+  <meta property="og:description" content="I make builds faster and releases calmer. CI/CD, Jenkins, Docker, Kubernetes, AWS.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+
+  <header class="top">
+    <a class="mark" href="#top" aria-label="Buğrahan Sürücü">bs</a>
+    <nav aria-label="Sections">
+      <a href="#work" data-i18n="nav.work">Work</a>
+      <a href="#projects" data-i18n="nav.projects">Projects</a>
+      <a href="#skills" data-i18n="nav.skills">Skills</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <button class="lang" type="button" id="lang" aria-label="Türkçe'ye geç">TR</button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <h1>Buğrahan<br>Sürücü</h1>
+      <p class="lede" data-i18n="hero.lede">DevOps engineer in Istanbul. I make builds faster and releases calmer: Jenkins pipelines, artifact management, containers and cloud infrastructure, and lately agents that run infrastructure for you.</p>
+
+      <figure class="builds" aria-labelledby="builds-cap">
+        <div class="build build-ga">
+          <span class="build-name" data-i18n="hero.ga">GA release build</span>
+          <span class="track" aria-hidden="true"><span class="bar"></span></span>
+          <span class="build-time"><s>22h</s> 18h</span>
+        </div>
+        <div class="build build-sa">
+          <span class="build-name" data-i18n="hero.standalone">Standalone build</span>
+          <span class="track" aria-hidden="true"><span class="bar"></span></span>
+          <span class="build-time"><s>6h</s> 4.5h</span>
+        </div>
+        <figcaption id="builds-cap" data-i18n="hero.cap">Build times I cut at Orion Innovation by refactoring stages, removing redundant steps and writing reusable scripts.</figcaption>
+      </figure>
+    </section>
+
+    <section class="block" id="work" aria-labelledby="work-h">
+      <h2 id="work-h" data-i18n="work.h">Work</h2>
+      <ol class="timeline">
+        <li class="stage running">
+          <div class="when"><span data-i18n="work.now">July 2025 to now</span></div>
+          <div class="what">
+            <h3>DevOps Engineer, <span class="org">Orion Innovation</span></h3>
+            <p class="where" data-i18n="loc.ist">Istanbul</p>
+            <ul>
+              <li data-i18n="work.o1">Build and maintain 10+ Jenkins multibranch pipelines across 6 to 7 repositories, carrying quarterly GA releases and continuous delivery.</li>
+              <li data-i18n="work.o2">Cut the GA build from 22 to 18 hours (18%) and the standalone build from 6 to 4.5 hours (25%).</li>
+              <li data-i18n="work.o3">Keep 25 to 30 Jenkins jobs healthy with weekly checks and log-driven root-cause analysis for the teams that depend on them.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stage passed">
+          <div class="when"><span data-i18n="work.intern.when">Oct 2024 to Jan 2025</span></div>
+          <div class="what">
+            <h3><span data-i18n="work.intern.role">DevOps Engineer Intern</span>, <span class="org">Orion Innovation</span></h3>
+            <p class="where" data-i18n="loc.ist">Istanbul</p>
+            <ul>
+              <li data-i18n="work.i1">Ran about 10 JFrog Artifactory repositories for 12 teams and 70 users: RBAC, secure artifact storage, release traceability.</li>
+              <li data-i18n="work.i2">Added retention policies to stop storage waste, and a Jenkins pipeline that cleans and rebuilds the lab environment for repeatable tests.</li>
+              <li data-i18n="work.i3">Managed Jenkins agents, node configuration and access control for distributed builds.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stage passed">
+          <div class="when"><span data-i18n="work.koc.when">Feb to Mar 2024</span></div>
+          <div class="what">
+            <h3><span data-i18n="work.koc.role">System Engineer Intern</span>, <span class="org" data-i18n="work.koc.org">Kocasinan Municipality</span></h3>
+            <p class="where">Kayseri</p>
+            <ul>
+              <li data-i18n="work.k1">Set up VMware and Hyper-V virtualization for internal services and kept Linux and Windows servers and the network available.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="stage passed">
+          <div class="when">2018 – 2024</div>
+          <div class="what">
+            <h3><span data-i18n="edu.deg">B.Sc. Computer Engineering</span>, <span class="org" data-i18n="edu.uni">Erciyes University</span></h3>
+            <p class="where">Kayseri</p>
+            <ul>
+              <li data-i18n="edu.huawei">Huawei Cloud Acceleration Program: VPC design, ECS management and cloud security.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="block" id="projects" aria-labelledby="projects-h">
+      <h2 id="projects-h" data-i18n="projects.h">Projects</h2>
+
+      <article class="project feature">
+        <div class="project-head">
+          <h3>Orbitron</h3>
+          <p class="tagline" data-i18n="orb.tag">Infrastructure agents that show their work.</p>
+        </div>
+        <p data-i18n="orb.p1">Point Orbitron at a Git repository. It reads the code, writes a Dockerfile, OpenTofu for AWS, Google Cloud or Azure, and a GitHub Actions workflow, scans and prices them with real tools, waits for a person before production, then builds the app, runs it and keeps it answering.</p>
+
+        <ol class="pipeline">
+          <li data-i18n="orb.s1">Analyze</li>
+          <li data-i18n="orb.s2">Generate</li>
+          <li data-i18n="orb.s3">Validate and scan</li>
+          <li data-i18n="orb.s4">Cost and budget</li>
+          <li class="held" data-i18n="orb.s5">Approval</li>
+          <li data-i18n="orb.s6">Provision</li>
+          <li data-i18n="orb.s7">Build, run, probe</li>
+        </ol>
+
+        <p data-i18n="orb.p2">After release, a watcher probes every app. Two failed checks open an incident: it restarts the container, raises the memory limit after an out-of-memory kill, then rolls back to the last healthy image. Every result is marked as real, not run, or held, so nothing is invented.</p>
+        <p class="stack">NestJS 11, Next.js 16, PostgreSQL, Redis, Socket.IO, Docker, OpenTofu, Checkov, Hadolint, Prometheus, Grafana, Helm, GitHub Actions</p>
+        <p class="links">
+          <a href="https://github.com/bugrasurucu/autonomous-devops-platform" data-i18n="orb.link">Source on GitHub</a>
+        </p>
+      </article>
+
+      <article class="project">
+        <div class="project-head">
+          <h3>Saas-Soc</h3>
+          <p class="tagline" data-i18n="soc.tag">Autonomous security operations for managed security providers.</p>
+        </div>
+        <p data-i18n="soc.p1">A SOC analysis platform that triages alerts with bounded, explainable AI reasoning. Alerts from several SIEMs are normalized to OCSF, investigated by a FastAPI engine and passed to TheHive or Jira. Read-only MCP servers give the agent Wazuh, threat intelligence and ClickHouse. It ships through GHCR to a kind staging cluster with smoke tests, then to a gated production deploy.</p>
+        <p class="stack">Next.js, FastAPI, RabbitMQ, MCP, Kubernetes (Kustomize), Docker Compose, GitHub Actions</p>
+        <p class="links">
+          <a href="https://bugrasurucu.github.io/Saas-Soc/" data-i18n="soc.link">Architecture docs and ADRs</a>
+        </p>
+      </article>
+    </section>
+
+    <section class="block" id="skills" aria-labelledby="skills-h">
+      <h2 id="skills-h" data-i18n="skills.h">Skills</h2>
+      <dl class="skills">
+        <div><dt data-i18n="sk.cicd">CI/CD and containers</dt><dd>Jenkins, GitHub Actions, Docker, Kubernetes, Helm, JFrog Artifactory, Bitbucket, Git</dd></div>
+        <div><dt data-i18n="sk.cloud">Cloud and infrastructure</dt><dd>AWS (EC2, S3, RDS, Lambda, IAM), Huawei Cloud, Terraform, OpenTofu, Ansible</dd></div>
+        <div><dt data-i18n="sk.obs">Monitoring and quality</dt><dd>Prometheus, Grafana, Alertmanager, SonarQube, Checkov, Hadolint</dd></div>
+        <div><dt data-i18n="sk.sys">Systems</dt><dd>Linux (Red Hat, Ubuntu, CentOS), Windows Server, VMware, Hyper-V</dd></div>
+        <div><dt data-i18n="sk.dev">Code and AI</dt><dd>Shell, Python, TypeScript, SQL, NestJS, Next.js, FastAPI, multi-agent systems, MCP</dd></div>
+      </dl>
+    </section>
+
+    <section class="block contact" id="contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" data-i18n="contact.h">Contact</h2>
+      <p class="contact-line" data-i18n="contact.p">Hiring for DevOps or platform work, or want to talk about pipelines? Write to me.</p>
+      <ul class="contact-list">
+        <li><a href="mailto:bugrasurucu.dev@gmail.com">bugrasurucu.dev@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/bugrahansurucu">LinkedIn</a></li>
+        <li><a href="https://github.com/bugrasurucu">GitHub</a></li>
+        <li><a href="Bugrahan_Surucu_cv.pdf" data-i18n="contact.cv">CV (PDF)</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="foot">Static HTML and CSS, deployed by a GitHub Actions workflow.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
