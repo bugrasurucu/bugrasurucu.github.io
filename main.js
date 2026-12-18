@@ -33,12 +33,16 @@ const tr = {
   "orb.s6": "Kurulum",
   "orb.s7": "Build, çalıştır, yokla",
   "orb.p2": "Sürümden sonra bir gözcü her uygulamayı yoklar. Üst üste iki başarısız kontrol bir olay açar: container'ı yeniden başlatır, bellek yetmediyse limiti artırır, sonra son sağlıklı imaja geri döner. Her sonuç gerçek, çalışmadı ya da bekletildi olarak işaretlenir; hiçbir şey uydurulmaz.",
+  "orb.shot": "Orbitron'da bir çalıştırma. Her sonuç bir aracın gerçekten çalışıp çalışmadığını söyler, apply adımı bir insanın onayını bekler.",
   "orb.link": "GitHub'da kaynak kodu",
   "soc.tag": "Yönetilen güvenlik sağlayıcıları için otonom güvenlik operasyonları.",
   "soc.p1": "Alarmları sınırlı ve açıklanabilir yapay zekâ akıl yürütmesiyle önceliklendiren bir SOC analiz platformu. Birden fazla SIEM'den gelen alarmlar OCSF'ye normalize edilir, FastAPI motoru tarafından incelenir ve TheHive veya Jira'ya aktarılır. Salt okunur MCP sunucuları ajana Wazuh, tehdit istihbaratı ve ClickHouse erişimi verir. GHCR üzerinden kind staging kümesine smoke testlerle, ardından onaylı production'a dağıtılır.",
   "soc.link": "Mimari dokümanları ve ADR'ler",
   "skills.h": "Yetenekler",
   "hero.bubble": "Merhaba!",
+  "term.h": "Terminal",
+  "term.run": "Çalıştır",
+  "term.lede": "Kabuk mu seversin? Ona beni sor. whoami, kubectl get skills ya da help dene.",
   "focus.h": "Ne yapıyorum",
   "focus.d1": "Birçok repoda build, test ve sürümler için Jenkins ve GitHub Actions pipeline'ları",
   "focus.d2": "Linux sunucular, Docker ve Kubernetes, AWS ve Huawei Cloud üzerinde bulut altyapısı",
@@ -153,3 +157,136 @@ fetch("writing.json", { cache: "no-cache" })
 const saved = localStorage.getItem("lang");
 const initial = saved || ((navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en");
 if (initial === "tr") setLang("tr"); else renderDates();
+
+// Theme: follows the device until the moon/sun button picks one.
+const themeBtn = document.getElementById("theme");
+const darkQuery = matchMedia("(prefers-color-scheme: dark)");
+function isDark() {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : darkQuery.matches;
+}
+function syncThemeButton() {
+  const dark = isDark();
+  const trLang = document.documentElement.lang === "tr";
+  themeBtn.setAttribute("aria-pressed", String(dark));
+  themeBtn.setAttribute("aria-label", dark ? (trLang ? "Açık temaya geç" : "Switch to light mode") : (trLang ? "Koyu temaya geç" : "Switch to dark mode"));
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", dark ? "#16222e" : "#cfe3f3");
+}
+themeBtn.addEventListener("click", () => {
+  const next = isDark() ? "light" : "dark";
+  document.documentElement.dataset.theme = next;
+  localStorage.setItem("theme", next);
+  syncThemeButton();
+});
+darkQuery.addEventListener("change", syncThemeButton);
+button.addEventListener("click", syncThemeButton);
+syncThemeButton();
+
+// Terminal. Every answer is plain text built here; nothing typed is ever
+// inserted as HTML.
+const term = (() => {
+  const out = document.getElementById("term-out");
+  const form = document.getElementById("term-form");
+  const input = document.getElementById("term-cmd");
+  const chips = document.getElementById("term-chips");
+  if (!out || !form) return null;
+  const history = [];
+  let hIdx = 0;
+  const T = () => document.documentElement.lang === "tr";
+
+  const line = (text, cls) => {
+    const div = document.createElement("div");
+    if (cls) div.className = cls;
+    div.textContent = text;
+    out.append(div);
+    return div;
+  };
+  const link = (label, href) => {
+    const div = document.createElement("div");
+    const a = document.createElement("a");
+    a.href = href; a.textContent = label;
+    if (/^https?:/.test(href)) { a.target = "_blank"; a.rel = "noopener"; }
+    div.append(a);
+    out.append(div);
+  };
+
+  const commands = {
+    help: () => line(T()
+      ? "Komutlar: whoami, kubectl get skills, ls projects, cat experience.txt, ai, contact, cv, uptime, theme, sudo hire-me, clear"
+      : "Commands: whoami, kubectl get skills, ls projects, cat experience.txt, ai, contact, cv, uptime, theme, sudo hire-me, clear"),
+    whoami: () => line(T()
+      ? "Buğrahan Sürücü, DevOps Mühendisi @ Orion Innovation.\nPipeline'ları ayakta tutar, bozulanı bulur, tekrar eden işi yapay zekâ ajanlarıyla otomatikleştirir."
+      : "Buğrahan Sürücü, DevOps Engineer @ Orion Innovation.\nKeeps pipelines running, finds what broke them, and hands repetitive work to AI agents."),
+    "kubectl get skills": () => line(
+      "NAME           STATUS    TOOLS\n" +
+      "ci-cd          Running   jenkins, github-actions, ansible, terraform\n" +
+      "containers     Running   docker, kubernetes\n" +
+      "cloud          Running   aws, huawei-cloud, vmware, hyper-v\n" +
+      "observability  Running   prometheus, grafana, sonarqube\n" +
+      "ai-agents      Running   multi-agent, mcp, claude, gemini, openai, ollama\n" +
+      "code           Running   python, typescript, sql, shell"),
+    "ls projects": () => {
+      line("orbitron/   saas-soc/", "dim");
+      link("orbitron  → github.com/bugrasurucu/autonomous-devops-platform", "https://github.com/bugrasurucu/autonomous-devops-platform");
+      link("saas-soc  → bugrasurucu.github.io/Saas-Soc", "https://bugrasurucu.github.io/Saas-Soc/");
+    },
+    "cat experience.txt": () => line(T()
+      ? "2025–     DevOps Mühendisi, Orion Innovation\n2024–25   DevOps Mühendisi Stajyer, Orion Innovation\n2024      Sistem Mühendisi Stajyer, Kocasinan Belediyesi\n2018–24   Bilgisayar Mühendisliği, Erciyes Üniversitesi"
+      : "2025–     DevOps Engineer, Orion Innovation\n2024–25   DevOps Engineer Intern, Orion Innovation\n2024      System Engineer Intern, Kocasinan Municipality\n2018–24   B.Sc. Computer Engineering, Erciyes University"),
+    ai: () => line(T()
+      ? "Çok ajanlı sistemler, MCP sunucuları, Claude/Gemini/OpenAI/Ollama entegrasyonları ve her gün Claude Code."
+      : "Multi-agent systems, MCP servers, Claude/Gemini/OpenAI/Ollama integrations, and Claude Code every day."),
+    contact: () => {
+      link("bugrasurucu.dev@gmail.com", "mailto:bugrasurucu.dev@gmail.com");
+      link("linkedin.com/in/bugrahansurucu", "https://www.linkedin.com/in/bugrahansurucu");
+      link("github.com/bugrasurucu", "https://github.com/bugrasurucu");
+    },
+    cv: () => { link(T() ? "Bugrahan_Surucu_cv.pdf indiriliyor…" : "Bugrahan_Surucu_cv.pdf", "Bugrahan_Surucu_cv.pdf"); },
+    uptime: () => {
+      const start = new Date("2024-10-01T00:00:00Z");
+      const days = Math.floor((Date.now() - start) / 864e5);
+      line(T() ? `DevOps'ta ${days} gün, load average: kahve, kahve, kahve` : `${days} days in DevOps, load average: coffee, coffee, coffee`);
+    },
+    theme: () => { themeBtn.click(); line(T() ? "Tema değişti." : "Theme switched.", "dim"); },
+    "sudo hire-me": () => {
+      line(T() ? "[sudo] parola gerekmiyor. Erişim verildi ✔" : "[sudo] no password needed. Access granted ✔");
+      link(T() ? "→ Bana e-posta at" : "→ Send me an email", "mailto:bugrasurucu.dev@gmail.com");
+      const av = document.getElementById("avatar");
+      if (av) av.click();
+    },
+    clear: () => out.replaceChildren(),
+  };
+  const aliases = { "?": "help", "ls": "ls projects", "projects": "ls projects", "skills": "kubectl get skills", "experience": "cat experience.txt", "hire-me": "sudo hire-me", "yardım": "help" };
+
+  function run(raw) {
+    const cmd = raw.trim().replace(/\s+/g, " ");
+    if (!cmd) return;
+    line(cmd, "cmd");
+    history.push(cmd); hIdx = history.length;
+    const key = commands[cmd.toLowerCase()] ? cmd.toLowerCase() : aliases[cmd.toLowerCase()];
+    if (key && commands[key]) commands[key]();
+    else if (/^echo /i.test(cmd)) line(cmd.slice(5));
+    else if (/^sudo /i.test(cmd)) line(T() ? "Bu olay raporlanacak. (Şaka. sudo hire-me dene.)" : "This incident will be reported. (Kidding. Try sudo hire-me.)");
+    else line(T() ? `komut bulunamadı: ${cmd}. help yaz.` : `command not found: ${cmd}. Type help.`, "dim");
+    out.scrollTop = out.scrollHeight;
+  }
+
+  form.addEventListener("submit", (e) => { e.preventDefault(); run(input.value); input.value = ""; });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowUp" && hIdx > 0) { hIdx--; input.value = history[hIdx]; e.preventDefault(); }
+    if (e.key === "ArrowDown") { hIdx = Math.min(history.length, hIdx + 1); input.value = history[hIdx] || ""; e.preventDefault(); }
+  });
+  ["whoami", "kubectl get skills", "ls projects", "ai", "sudo hire-me"].forEach((c) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = c;
+    b.addEventListener("click", () => run(c));
+    chips.append(b);
+  });
+  function greet() {
+    out.replaceChildren();
+    line(T() ? "Hoş geldin. Komutları görmek için help yaz." : "Welcome. Type help to see the commands.", "dim");
+  }
+  greet();
+  button.addEventListener("click", greet);
+  return { run };
+})();

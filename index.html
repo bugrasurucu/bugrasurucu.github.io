@@ -9,11 +9,27 @@
   <meta property="og:title" content="Buğrahan Sürücü, DevOps Engineer">
   <meta property="og:description" content="DevOps engineer working on CI/CD, cloud infrastructure and containers, with AI agents and tools as part of the job.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bugrasurucu.github.io/">
+  <meta property="og:image" content="https://bugrasurucu.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Buğrahan Sürücü, DevOps Engineer, drawn as a toy figure in a suit">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Set the theme before the page paints, so dark mode never flashes light.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+    })();
+  </script>
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
+  <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -30,6 +46,10 @@
       <a href="#writing" data-i18n="nav.writing">Writing</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <button class="theme" type="button" id="theme" aria-label="Switch to dark mode" aria-pressed="false">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    </button>
     <button class="lang" type="button" id="lang" aria-label="Türkçe'ye geç">TR</button>
   </header>
 
@@ -40,7 +60,7 @@
         <svg class="avatar" viewBox="0 0 320 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="av-t">
           <title id="av-t">Buğrahan Sürücü as a little toy figure in a suit, waving</title>
           <!-- stage -->
-          <circle cx="160" cy="236" r="150" fill="#e8f1f9"/>
+          <circle class="stage" cx="160" cy="236" r="150" fill="#e8f1f9"/>
           <ellipse class="fig-shadow" cx="160" cy="418" rx="76" ry="9" fill="#2a1c14" opacity=".16"/>
 
           <g class="fig">
@@ -227,6 +247,11 @@
           <p class="tagline" data-i18n="orb.tag">Infrastructure agents that show their work.</p>
           <p data-i18n="orb.p1">Point Orbitron at a Git repository. It reads the code, writes a Dockerfile, OpenTofu for AWS, Google Cloud or Azure, and a GitHub Actions workflow, scans and prices them with real tools, waits for a person before production, then builds the app, runs it and keeps it answering.</p>
 
+          <figure class="shot">
+            <img src="images/orbitron-run.png" width="1144" height="518" loading="lazy" alt="An Orbitron run: tofu validate, Checkov, Hadolint, tofu plan and AWS prices marked REAL, tofu apply HELD for approval, GCP prices NOT RUN.">
+            <figcaption data-i18n="orb.shot">A run in Orbitron. Every result says whether a tool really ran, and apply waits for a person.</figcaption>
+          </figure>
+
           <ol class="pipeline">
             <li data-i18n="orb.s1">Analyze</li>
             <li data-i18n="orb.s2">Generate</li>
@@ -263,6 +288,23 @@
         <div><dt data-i18n="sk.sys">Operating systems</dt><dd>Linux (Red Hat, Ubuntu, CentOS), Windows Server</dd></div>
         <div><dt data-i18n="sk.dev">Development and tools</dt><dd>Python, SQL, TypeScript, Git, Bitbucket, PostgreSQL, Redis, RabbitMQ</dd></div>
       </dl>
+    </section>
+
+    <section class="block" id="terminal" aria-labelledby="terminal-h">
+      <h2 id="terminal-h" data-i18n="term.h">Terminal</h2>
+      <div>
+        <p class="term-lede" data-i18n="term.lede">Prefer a shell? Ask it about me. Try whoami, kubectl get skills or help.</p>
+        <div class="term" id="term">
+          <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><b>bugra@portfolio: ~</b></div>
+          <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+          <form class="term-in" id="term-form" autocomplete="off">
+            <label for="term-cmd" class="term-ps">bugra@portfolio:~$</label>
+            <input id="term-cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" aria-label="Command">
+            <button class="term-run" type="submit" data-i18n="term.run">Run</button>
+          </form>
+          <div class="term-chips" id="term-chips"></div>
+        </div>
+      </div>
     </section>
 
     <section class="block" id="writing" aria-labelledby="writing-h">
