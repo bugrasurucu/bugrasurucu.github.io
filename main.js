@@ -74,6 +74,14 @@ const tr = {
   "contact.h": "İletişim",
   "contact.p": "DevOps, bulut ya da SRE ekibine birini mi arıyorsunuz, pipeline'lar ve yapay zekâ ajanları üzerine konuşmak mı istiyorsunuz? Yazın.",
   "contact.cv": "Özgeçmiş (PDF)",
+  "contact.status": "Yeni fırsatlara açığım",
+  "contact.clock": "Türkiye'de saat",
+  "contact.copy": "Kopyala",
+  "form.h": "Ya da buradan mesaj gönderin",
+  "form.name": "Ad",
+  "form.email": "E-posta",
+  "form.msg": "Mesaj",
+  "form.send": "Mesajı gönder",
   "foot.meta": "Statik HTML ve CSS, GitHub Actions ile yayınlanıyor."
 };
 
@@ -479,3 +487,63 @@ document.addEventListener("click", (e) => {
     s.addEventListener("animationend", () => s.remove());
   }
 });
+
+// Contact: live clock in Türkiye, copy email, send the form without leaving the page.
+(() => {
+  const tr = () => document.documentElement.lang === "tr";
+  const out = document.getElementById("clock-time");
+  if (out) {
+    const fmt = new Intl.DateTimeFormat("tr-TR", { timeZone: "Europe/Istanbul", hour: "2-digit", minute: "2-digit" });
+    const tick = () => { const now = new Date(); out.textContent = fmt.format(now); out.dateTime = now.toISOString(); };
+    tick(); setInterval(tick, 15000);
+  }
+
+  const copy = document.getElementById("copy-mail");
+  const tip = document.getElementById("copy-tip");
+  let tipTimer;
+  const show = (msg) => {
+    tip.textContent = msg; tip.classList.add("is-on");
+    clearTimeout(tipTimer); tipTimer = setTimeout(() => tip.classList.remove("is-on"), 1800);
+  };
+  copy?.addEventListener("click", async () => {
+    const mail = copy.dataset.mail;
+    let ok = false;
+    try { await navigator.clipboard.writeText(mail); ok = true; }
+    catch {
+      const t = document.createElement("textarea");
+      t.value = mail; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+      document.body.append(t); t.select();
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
+      t.remove();
+    }
+    show(ok ? (tr() ? "Kopyalandı!" : "Copied!") : mail);
+  });
+
+  const form = document.getElementById("msg-form");
+  const status = document.getElementById("msg-status");
+  const send = document.getElementById("msg-send");
+  form?.addEventListener("submit", async (e) => {
+    if (!window.fetch) return;
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) return;
+    send.disabled = true;
+    status.className = "msg-status";
+    status.textContent = tr() ? "Gönderiliyor…" : "Sending…";
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/bugrasurucu.dev@gmail.com", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok || String(body.success) === "false") throw new Error(body.message || res.status);
+      form.reset();
+      status.classList.add("ok");
+      status.textContent = tr() ? "Mesajınız geldi, teşekkürler! En kısa sürede dönerim." : "Got it, thank you! I'll get back to you soon.";
+    } catch {
+      status.classList.add("err");
+      status.textContent = tr() ? "Gönderilemedi. Lütfen e-postayla yazın." : "It didn't go through. Please email me instead.";
+    } finally { send.disabled = false; }
+  });
+})();

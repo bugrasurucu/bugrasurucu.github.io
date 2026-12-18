@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -351,15 +351,39 @@
 
     <section class="block contact" id="contact" aria-labelledby="contact-h">
       <h2 id="contact-h" data-i18n="contact.h">Contact</h2>
-      <div>
+      <div class="contact-card">
+        <p class="contact-meta">
+          <span class="status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="contact.status">Open to new opportunities</span></span>
+          <span class="clock" id="clock"><span data-i18n="contact.clock">Time in Türkiye</span> <time id="clock-time">--:--</time></span>
+        </p>
         <p class="contact-line" data-i18n="contact.p">Hiring for DevOps, cloud or SRE work, or want to talk about pipelines and AI agents? Write to me.</p>
-        <p class="contact-mail"><a href="mailto:bugrasurucu.dev@gmail.com">bugrasurucu.dev@gmail.com</a></p>
+        <p class="contact-mail">
+          <a class="ico-link" href="mailto:bugrasurucu.dev@gmail.com" style="--icon:url(images/icons/mail.svg)">bugrasurucu.dev@gmail.com</a>
+          <button class="copy" type="button" id="copy-mail" data-mail="bugrasurucu.dev@gmail.com" data-i18n="contact.copy">Copy</button>
+          <span class="copy-tip" id="copy-tip" role="status" aria-live="polite"></span>
+        </p>
         <ul class="contact-list">
-          <li><a href="https://www.linkedin.com/in/bugrahansurucu">LinkedIn</a></li>
-          <li><a href="https://github.com/bugrasurucu">GitHub</a></li>
-          <li><a href="https://medium.com/@bugrasurucu">Medium</a></li>
-          <li><a href="Bugrahan_Surucu_cv.pdf" data-i18n="contact.cv">CV (PDF)</a></li>
+          <li><a class="ico-link" href="https://www.linkedin.com/in/bugrahansurucu" style="--icon:url(images/icons/linkedin.svg);--brand:#0a66c2">LinkedIn</a></li>
+          <li><a class="ico-link" href="https://github.com/bugrasurucu" style="--icon:url(images/icons/github.svg);--brand:#181717">GitHub</a></li>
+          <li><a class="ico-link" href="https://medium.com/@bugrasurucu" style="--icon:url(images/icons/medium.svg);--brand:#000000">Medium</a></li>
+          <li><a class="ico-link" href="Bugrahan_Surucu_cv.pdf" style="--icon:url(images/icons/cv.svg);--brand:#c0392b" data-i18n="contact.cv">CV (PDF)</a></li>
         </ul>
+        <form class="msg-form" id="msg-form" action="https://formsubmit.co/bugrasurucu.dev@gmail.com" method="POST">
+          <h3 class="msg-h" data-i18n="form.h">Or send a message from here</h3>
+          <input type="hidden" name="_subject" value="New message from bugrasurucu.github.io">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_next" value="https://bugrasurucu.github.io/#contact">
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="msg-row">
+            <label><span data-i18n="form.name">Name</span><input type="text" name="name" required maxlength="100" autocomplete="name"></label>
+            <label><span data-i18n="form.email">Email</span><input type="email" name="email" required maxlength="200" autocomplete="email"></label>
+          </div>
+          <label><span data-i18n="form.msg">Message</span><textarea name="message" required rows="4" maxlength="4000"></textarea></label>
+          <p class="msg-actions">
+            <button class="btn btn-solid" type="submit" id="msg-send" data-i18n="form.send">Send message</button>
+            <span class="msg-status" id="msg-status" role="status" aria-live="polite"></span>
+          </p>
+        </form>
       </div>
     </section>
   </main>
@@ -374,6 +398,6 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=5"></script>
+  <script src="main.js?v=6"></script>
 </body>
 </html>

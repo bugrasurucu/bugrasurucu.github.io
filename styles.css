@@ -563,5 +563,58 @@ main p a:not(.btn):hover, main li a:hover, .foot a:hover { background-size: 0% 2
 .projects .links { margin-top: 1.25rem; }
 @media (max-width: 640px) {
   .buddy { width: 3.2rem; }
-  .buddy-bubble { font-size: 0.78rem; padding: 0.3rem 0.6rem; }
+  .buddy-bubble { font-size: 0.78rem; padding: 0.3rem 0.6rem; right: 0; top: auto; bottom: 102%; border-radius: 999px 999px 4px 999px; }
+  .foot { padding-bottom: 9rem; }
 }
+
+/* Contact extras */
+.contact-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0 0 1.25rem; font-size: 0.92rem; font-weight: 600; }
+.status { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.3rem 0.8rem 0.3rem 0.65rem; border-radius: 999px; background: var(--card); }
+.status-dot { position: relative; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #2fa84f; }
+.status-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2fa84f; animation: ping 1.8s ease-out infinite; }
+@keyframes ping { from { transform: scale(1); opacity: .7; } to { transform: scale(2.6); opacity: 0; } }
+.clock { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); }
+.clock time { color: var(--ink); font-variant-numeric: tabular-nums; font-weight: 800; }
+
+.ico-link { display: inline-flex !important; align-items: center; gap: 0.45rem; }
+.ico-link::before {
+  content: ""; width: 1.05em; height: 1.05em; flex: none;
+  background: currentColor; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat;
+  transition: transform .3s cubic-bezier(.3, 1.8, .5, 1);
+}
+.contact-list a.ico-link { transition: background-color .2s ease, color .2s ease, translate .25s ease; }
+.contact-list a.ico-link:hover { background: var(--brand, var(--amber)); color: #fff; translate: 0 -2px; }
+.contact-list a.ico-link:hover::before { transform: rotate(-10deg) scale(1.15); }
+
+.contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; position: relative; }
+.copy {
+  font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+  padding: 0.25rem 0.7rem; border-radius: 999px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+  transition: background-color .2s ease, color .2s ease;
+}
+.copy:hover, .copy:focus-visible { background: var(--ink); color: var(--paper); }
+.copy-tip {
+  font-size: 0.82rem; font-weight: 700; padding: 0.2rem 0.6rem; border-radius: 999px; background: #2fa84f; color: #fff;
+  opacity: 0; translate: -6px 0; transition: opacity .2s ease, translate .3s cubic-bezier(.3, 1.6, .5, 1);
+}
+.copy-tip.is-on { opacity: 1; translate: 0 0; }
+
+.msg-form { margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); display: grid; gap: 0.85rem; max-width: 40rem; }
+.msg-h { margin: 0; font-size: 1.1rem; }
+.msg-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.msg-form label { display: grid; gap: 0.3rem; font-size: 0.88rem; font-weight: 700; }
+.msg-form input, .msg-form textarea {
+  font: inherit; font-weight: 400; font-size: 1rem; color: var(--ink);
+  padding: 0.65rem 0.85rem; border-radius: 14px; border: 1.5px solid transparent; background: var(--card);
+  transition: border-color .2s ease, box-shadow .2s ease; resize: vertical;
+}
+.msg-form input:focus, .msg-form textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 30%, transparent); }
+.msg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin: 0.25rem 0 0; }
+.msg-actions .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.msg-actions .btn:disabled { opacity: .6; cursor: progress; }
+.msg-status { font-size: 0.92rem; font-weight: 600; }
+.msg-status.ok { color: #2a8a44; }
+.msg-status.err { color: #c0392b; }
+.honey { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+@media (max-width: 640px) { .msg-row { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .status-dot::after { animation: none; } }
