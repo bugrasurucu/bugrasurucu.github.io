@@ -39,6 +39,7 @@ const tr = {
   "soc.p1": "Alarmları sınırlı ve açıklanabilir yapay zekâ akıl yürütmesiyle önceliklendiren bir SOC analiz platformu. Birden fazla SIEM'den gelen alarmlar OCSF'ye normalize edilir, FastAPI motoru tarafından incelenir ve TheHive veya Jira'ya aktarılır. Salt okunur MCP sunucuları ajana Wazuh, tehdit istihbaratı ve ClickHouse erişimi verir. GHCR üzerinden kind staging kümesine smoke testlerle, ardından onaylı production'a dağıtılır.",
   "soc.link": "Mimari dokümanları ve ADR'ler",
   "skills.h": "Yetenekler",
+  "hero.bubble": "Merhaba!",
   "focus.h": "Ne yapıyorum",
   "focus.d1": "Birçok repoda build, test ve sürümler için Jenkins ve GitHub Actions pipeline'ları",
   "focus.d2": "Linux sunucular, Docker ve Kubernetes, AWS ve Huawei Cloud üzerinde bulut altyapısı",
@@ -72,6 +73,22 @@ const tr = {
   "contact.cv": "Özgeçmiş (PDF)",
   "foot.meta": "Statik HTML ve CSS, GitHub Actions ile yayınlanıyor."
 };
+
+// Hop and wave when the figure is pointed at or tapped.
+const avatar = document.getElementById("avatar");
+if (avatar) {
+  avatar.tabIndex = 0;
+  const hop = () => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    avatar.classList.remove("is-hopping");
+    void avatar.offsetWidth;
+    avatar.classList.add("is-hopping");
+  };
+  avatar.addEventListener("pointerenter", hop);
+  avatar.addEventListener("click", hop);
+  avatar.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); hop(); } });
+  avatar.addEventListener("animationend", (e) => { if (e.animationName === "hop") avatar.classList.remove("is-hopping"); });
+}
 
 const nodes = [...document.querySelectorAll("[data-i18n]")];
 const en = Object.fromEntries(nodes.map((n) => [n.dataset.i18n, n.textContent]));

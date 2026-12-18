@@ -1,81 +1,49 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
-  <defs>
-    <clipPath id="av-clip"><circle cx="200" cy="200" r="200"/></clipPath>
-  </defs>
-  <g clip-path="url(#av-clip)">
-    <rect width="400" height="400" fill="#cfe3f3"/>
-
-    <!-- body: cream jacket open over a black tee -->
-    <path fill="#efe7d6" d="M44 400C50 344 92 312 152 300L200 322L248 300C308 312 350 344 356 400Z"/>
-    <path fill="#1f1d1f" d="M160 298C172 314 228 314 240 298L252 302L216 400H184L148 302Z"/>
-    <path fill="#ddd2bc" d="M148 302L184 400H174L136 310ZM252 302L216 400H226L264 310Z"/>
-
-    <!-- hair behind the head: falls past the ears in loose waves and flips
-         out on the shoulders; drawn as one side and mirrored -->
-    <path id="hair-side" fill="#34211a" d="M200 60C150 60 112 90 104 138C100 162 98 180 90 200C82 220 90 234 86 250C82 266 70 276 70 294C70 312 84 322 98 318C94 328 108 336 122 330C136 324 146 314 152 300C160 284 162 266 160 248L200 248Z"/>
-    <use href="#hair-side" transform="matrix(-1 0 0 1 400 0)"/>
-    <path fill="#24160f" d="M150 248C150 290 158 318 200 322C242 318 250 290 250 248Z"/>
-    <g fill="none" stroke="#5c3b28" stroke-width="3" stroke-linecap="round">
-      <path d="M98 214C92 232 96 248 90 266C86 280 80 292 84 306"/>
-      <path d="M112 240C108 262 104 284 112 310"/>
-      <path d="M302 214C308 232 304 248 310 266C314 280 320 292 316 306"/>
-      <path d="M288 240C292 262 296 284 288 310"/>
-    </g>
-
-    <!-- neck -->
-    <path fill="#dea781" d="M174 258H226V298C214 310 186 310 174 298Z"/>
-    <path fill="#cf9572" d="M174 262C186 274 214 274 226 262V276C214 284 186 284 174 276Z"/>
-
-    <!-- ears -->
-    <path fill="#e9b48f" d="M124 184C112 178 106 192 110 206C113 216 120 222 128 218ZM276 184C288 178 294 192 290 206C287 216 280 222 272 218Z"/>
-
-    <!-- face: broad cheeks, soft rounded jaw -->
-    <path fill="#f1c39f" d="M200 92C252 92 280 128 280 180C280 238 250 282 200 284C150 282 120 238 120 180C120 128 148 92 200 92Z"/>
-
-    <!-- beard: thin along the jaw, fuller at the chin -->
-    <path fill="#3b261b" fill-opacity=".85" d="M124 206C128 250 158 282 200 284C242 282 272 250 276 206C272 228 264 242 254 250C244 258 232 262 224 264C216 272 208 275 200 275C192 275 184 272 176 264C168 262 156 258 146 250C136 242 128 228 124 206Z"/>
-        <!-- light, sparse mustache -->
-    <path fill="none" stroke="#3b261b" stroke-opacity=".75" stroke-width="3.5" stroke-linecap="round" d="M182 242C188 238 194 237 198 238M202 238C206 237 212 238 218 242"/>
-    <!-- mouth: closed, easy smile -->
-    <path fill="none" stroke="#8f4a3a" stroke-width="3" stroke-linecap="round" d="M182 247C192 255 208 255 218 247"/>
-    <path fill="#d79482" opacity=".7" d="M190 254C196 257 204 257 210 254C206 259 194 259 190 254Z"/>
-
-    <!-- nose -->
-    <path fill="none" stroke="#d0926c" stroke-width="3.5" stroke-linecap="round" d="M200 194C202 206 205 214 207 219C203 223 196 223 192 220"/>
-
-    <!-- cheeks -->
-    <ellipse cx="150" cy="222" rx="12" ry="7" fill="#ee9c86" opacity=".3"/>
-    <ellipse cx="250" cy="222" rx="12" ry="7" fill="#ee9c86" opacity=".3"/>
-
-    <!-- eyes: relaxed, a little narrowed by the smile -->
-    <g class="eyes">
-      <ellipse cx="166" cy="190" rx="6.5" ry="7" fill="#2f1f16"/>
-      <ellipse cx="234" cy="190" rx="6.5" ry="7" fill="#2f1f16"/>
-      <circle cx="168.5" cy="187.5" r="2" fill="#fff"/>
-      <circle cx="236.5" cy="187.5" r="2" fill="#fff"/>
-      <path fill="none" stroke="#2a1c14" stroke-width="3" stroke-linecap="round" d="M155 187C160 181 172 181 177 186M223 186C228 181 240 181 245 187"/>
-    </g>
-
-    <!-- brows -->
-    <path fill="#34211a" d="M146 164C157 158 173 157 186 161L185 167C173 165 159 166 148 170ZM254 164C243 158 227 157 214 161L215 167C227 165 241 166 252 170Z"/>
-
-    <!-- glasses: black squarish frames, amber lenses, rivets on the corners -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="60 20 200 200">
+  <defs><clipPath id="c"><circle cx="160" cy="120" r="100"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect x="60" y="20" width="200" height="200" fill="#cfe3f3"/>
+    <path fill="#2a2e3a" d="M100 200C110 186 130 180 160 180S210 186 220 200V230H100Z"/>
+    <path fill="#f6f4ee" d="M146 180H174L160 204Z"/>
     <g>
-      <path fill="#f4ad3d" fill-opacity=".38" d="M138 172C138 168 141 166 145 166H187C191 166 194 168 194 172V198C194 208 188 214 178 214H152C143 214 138 208 138 199ZM262 172C262 168 259 166 255 166H213C209 166 206 168 206 172V198C206 208 212 214 222 214H248C257 214 262 208 262 199Z"/>
-      <path fill="none" stroke="#1d1714" stroke-width="4.5" stroke-linejoin="round" d="M138 172C138 168 141 166 145 166H187C191 166 194 168 194 172V198C194 208 188 214 178 214H152C143 214 138 208 138 199ZM262 172C262 168 259 166 255 166H213C209 166 206 168 206 172V198C206 208 212 214 222 214H248C257 214 262 208 262 199ZM194 178C197 175 203 175 206 178M138 174L124 172M262 174L276 172"/>
-      <g fill="#cfcfcf"><circle cx="143" cy="171" r="1.5"/><circle cx="148" cy="171" r="1.5"/><circle cx="252" cy="171" r="1.5"/><circle cx="257" cy="171" r="1.5"/></g>
-      <path fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round" d="M148 202L160 178M216 202L228 178"/>
-    </g>
+              <g transform="translate(160 178) scale(1.18) translate(-160 -178)">
+              <rect x="146" y="162" width="28" height="18" fill="#dca57f"/>
+              <rect x="112" y="64" width="96" height="104" rx="26" fill="#f0c19d"/>
 
-    <!-- front hair: swept back from a high forehead, parted slightly left,
-         sitting over the tops of the ears -->
-    <path fill="#34211a" d="M200 60C146 60 108 94 102 146C99 170 104 194 110 212C116 196 120 184 122 172C124 140 136 116 156 104C170 96 184 96 190 100C200 90 222 92 244 104C264 116 276 140 278 172C280 184 284 196 290 212C296 194 301 170 298 146C292 94 254 60 200 60Z"/>
-    <!-- strands showing the hair swept back -->
-    <g fill="none" stroke="#5c3b28" stroke-width="3" stroke-linecap="round">
-      <path d="M188 76C162 82 138 102 126 140"/>
-      <path d="M204 74C236 80 264 102 276 142"/>
-      <path d="M176 94C156 104 142 122 136 150"/>
-      <path d="M220 90C244 100 260 118 266 148"/>
-    </g>
+              <!-- beard: thin on the jaw, fuller on the chin -->
+              <path fill="#3a2418" fill-opacity=".88" d="M113 128C113 158 126 171 160 171C194 171 207 158 207 128C203 146 194 153 184 156C178 163 169 166 160 166C151 166 142 163 136 156C126 153 117 146 113 128Z"/>
+              <path fill="none" stroke="#3a2418" stroke-opacity=".8" stroke-width="3.5" stroke-linecap="round" d="M146 149C151 146 156 146 159 147M161 147C164 146 169 146 174 149"/>
+              <path fill="none" stroke="#7d3a2b" stroke-width="3" stroke-linecap="round" d="M148 155C154 160 166 160 172 155"/>
+
+              <!-- cheeks -->
+              <ellipse cx="128" cy="142" rx="7" ry="4.5" fill="#ec947e" opacity=".45"/>
+              <ellipse cx="192" cy="142" rx="7" ry="4.5" fill="#ec947e" opacity=".45"/>
+
+              <!-- eyes -->
+              <g class="eyes">
+                <ellipse cx="139" cy="128" rx="4.6" ry="5.4" fill="#21160f"/>
+                <ellipse cx="181" cy="128" rx="4.6" ry="5.4" fill="#21160f"/>
+                <circle cx="140.6" cy="126" r="1.6" fill="#fff"/>
+                <circle cx="182.6" cy="126" r="1.6" fill="#fff"/>
+              </g>
+              <!-- brows -->
+              <path fill="none" stroke="#3a2418" stroke-width="4" stroke-linecap="round" d="M128 109C133 106 141 105 147 107M173 107C179 105 187 106 192 109"/>
+
+              <!-- glasses -->
+              <g class="glasses">
+                <rect x="119" y="114" width="38" height="28" rx="8" fill="#f4ad3d" fill-opacity=".45" stroke="#15110e" stroke-width="4"/>
+                <rect x="163" y="114" width="38" height="28" rx="8" fill="#f4ad3d" fill-opacity=".45" stroke="#15110e" stroke-width="4"/>
+                <path fill="none" stroke="#15110e" stroke-width="4" d="M157 122C159 119 161 119 163 122M119 120L112 118M201 120L208 118"/>
+                <circle cx="123" cy="118" r="1.3" fill="#d8d8d8"/>
+                <circle cx="197" cy="118" r="1.3" fill="#d8d8d8"/>
+                <path class="glint" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M126 136L134 120M170 136L178 120"/>
+              </g>
+
+              <!-- hair: one moulded piece, side part, fringe swept across,
+                   shoulder length with the ends flipping out -->
+              <path fill="#3a2418" d="M160 44C116 44 94 68 94 106L93 186C92 196 86 204 80 210C94 215 110 210 118 200L118 118C132 114 144 104 148 90C164 106 188 113 202 114L202 200C210 210 226 215 240 210C234 204 228 196 227 186L226 106C226 68 204 44 160 44Z"/>
+              <path fill="none" stroke="#5e3c28" stroke-width="4" stroke-linecap="round" d="M146 56C126 62 110 78 106 104M160 58C176 74 194 90 214 96M104 136V188M216 136V188"/>
+              <path fill="#6d4630" opacity=".55" d="M150 50C172 48 196 56 208 72C192 62 170 58 150 60Z"/>
+              </g>
+            </g>
   </g>
 </svg>

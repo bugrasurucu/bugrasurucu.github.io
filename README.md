@@ -35,7 +35,7 @@ Kurallar değişebiliyor; PR açmadan önce https://docs.is-a.dev adresine bak.
 
 ## Avatar
 
-`logo.svg` ve `favicon.svg`: fotoğraflardan çizilmiş avatar (dalgalı saç, amber camlı gözlük, sakal, krem ceket). Sayfadaki büyük avatar ara sıra göz kırpar; "hareketi azalt" açıksa kırpmaz.
+Sayfadaki avatar `index.html` içinde çizilmiş, takım elbiseli küçük bir oyuncak figür. Nefes alır, göz kırpar, birkaç saniyede bir el sallar; üzerine gelince ya da dokununca zıplayıp "Merhaba!" der. "Hareketi azalt" açıksa hiçbiri oynamaz. `logo.svg` ve `favicon.svg` aynı figürün başı.
 
 ## Medium yazıları
 
