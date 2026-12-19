@@ -25,9 +25,13 @@ jobs:
       - name: Check HTML and links inside the site
         run: |
           npx --yes html-validate@9 index.html
-          for f in styles.css main.js favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf og.png images/orbitron-run.png; do
+          for f in styles.css main.js page.js robots.txt favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf og.png images/orbitron-run.png; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
+      - name: Build and check the blog and project pages
+        run: |
+          node scripts/blog.mjs _check && node scripts/orbitron.mjs _check
+          npx --yes html-validate@9 _check/blog/index.html _check/blog/*/index.html _check/projects/*/index.html
 
   deploy:
     needs: check
@@ -47,8 +51,11 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html styles.css main.js favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf og.png _site/
-          cp -R images _site/
+          cp index.html styles.css main.js page.js robots.txt favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf og.png _site/
+          cp -R images fonts _site/
+          cp google*.html _site/ 2>/dev/null || true
+          node scripts/blog.mjs _site
+          node scripts/orbitron.mjs _site
           [ -f CNAME ] && cp CNAME _site/ || true
       - uses: actions/upload-pages-artifact@v3
       - id: deployment

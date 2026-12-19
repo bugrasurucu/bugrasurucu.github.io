@@ -35,6 +35,7 @@ const tr = {
   "orb.p2": "Sürümden sonra bir gözcü her uygulamayı yoklar. Üst üste iki başarısız kontrol bir olay açar: container'ı yeniden başlatır, bellek yetmediyse limiti artırır, sonra son sağlıklı imaja geri döner. Her sonuç gerçek, çalışmadı ya da bekletildi olarak işaretlenir; hiçbir şey uydurulmaz.",
   "orb.shot": "Orbitron'da bir çalıştırma. Her sonuç bir aracın gerçekten çalışıp çalışmadığını söyler, apply adımı bir insanın onayını bekler.",
   "orb.link": "GitHub'da kaynak kodu",
+  "orb.more": "Mimari ve detaylar",
   "soc.tag": "Yönetilen güvenlik sağlayıcıları için otonom güvenlik operasyonları.",
   "soc.p1": "Alarmları sınırlı ve açıklanabilir yapay zekâ akıl yürütmesiyle önceliklendiren bir SOC analiz platformu. Birden fazla SIEM'den gelen alarmlar OCSF'ye normalize edilir, FastAPI motoru tarafından incelenir ve TheHive veya Jira'ya aktarılır. Salt okunur MCP sunucuları ajana Wazuh, tehdit istihbaratı ve ClickHouse erişimi verir. GHCR üzerinden kind staging kümesine smoke testlerle, ardından onaylı production'a dağıtılır.",
   "soc.link": "Mimari dokümanları ve ADR'ler",
@@ -71,6 +72,7 @@ const tr = {
   "sk.dev": "Geliştirme ve araçlar",
   "writing.h": "Yazılar",
   "writing.all": "Medium'daki tüm yazılar",
+  "writing.blog": "Blogdaki kısa notlarım",
   "contact.h": "İletişim",
   "contact.p": "DevOps, bulut ya da SRE ekibine birini mi arıyorsunuz, pipeline'lar ve yapay zekâ ajanları üzerine konuşmak mı istiyorsunuz? Yazın.",
   "contact.cv": "Özgeçmiş (PDF)",
@@ -101,6 +103,10 @@ if (avatar) {
   avatar.addEventListener("animationend", (e) => { if (e.animationName === "hop") avatar.classList.remove("is-hopping"); });
 }
 
+// CV per language. Put the Turkish PDF in the repo and set tr to its name; until then both use the English one.
+const CV = { en: "Bugrahan_Surucu_cv.pdf", tr: null };
+const cvFor = (lang) => CV[lang] || CV.en;
+
 const nodes = [...document.querySelectorAll("[data-i18n]")];
 const en = Object.fromEntries(nodes.map((n) => [n.dataset.i18n, n.textContent]));
 const button = document.getElementById("lang");
@@ -115,6 +121,7 @@ function setLang(lang) {
   button.textContent = lang === "tr" ? "EN" : "TR";
   button.setAttribute("aria-label", lang === "tr" ? "Switch to English" : "Türkçe'ye geç");
   localStorage.setItem("lang", lang);
+  document.querySelectorAll("a[data-cv]").forEach((a) => { a.href = cvFor(lang); });
   renderDates();
 }
 
@@ -249,7 +256,7 @@ const term = (() => {
       link("linkedin.com/in/bugrahansurucu", "https://www.linkedin.com/in/bugrahansurucu");
       link("github.com/bugrasurucu", "https://github.com/bugrasurucu");
     },
-    cv: () => { link(T() ? "Bugrahan_Surucu_cv.pdf indiriliyor…" : "Bugrahan_Surucu_cv.pdf", "Bugrahan_Surucu_cv.pdf"); },
+    cv: () => { const f = cvFor(T() ? "tr" : "en"); link(T() ? f + " indiriliyor…" : f, f); },
     uptime: () => {
       const start = new Date("2024-10-01T00:00:00Z");
       const days = Math.floor((Date.now() - start) / 864e5);

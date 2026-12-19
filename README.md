@@ -1,5 +1,9 @@
 # bugrasurucu.github.io
 
+![Performans](https://img.shields.io/badge/Lighthouse_performans-LH_PERF-2fa84f) ![Erişilebilirlik](https://img.shields.io/badge/Eri%C5%9Filebilirlik-LH_A11Y-2fa84f) ![En iyi uygulamalar](https://img.shields.io/badge/En_iyi_uygulamalar-LH_BP-2fa84f) ![SEO](https://img.shields.io/badge/SEO-LH_SEO-2fa84f)
+
+Puanlar canlı sitede Lighthouse 12 ile ölçüldü (mobil, LH_DATE).
+
 Kişisel portfolyo sitesi. Statik HTML, CSS ve biraz JavaScript; build adımı yok. Türkçe/İngilizce dil düğmesi var (tarayıcı dili Türkçe ise Türkçe açılır).
 
 ## Yerelde açmak
@@ -8,7 +12,13 @@ Kişisel portfolyo sitesi. Statik HTML, CSS ve biraz JavaScript; build adımı y
 python3 -m http.server 8765
 ```
 
-Sonra http://localhost:8765 adresini aç.
+Sonra http://localhost:8765 adresini aç. Blog ve Orbitron sayfaları yayında üretilir; yerelde görmek için:
+
+```bash
+node scripts/blog.mjs _site && node scripts/orbitron.mjs _site
+cp -R index.html styles.css main.js page.js favicon.svg logo.svg writing.json og.png robots.txt images fonts _site/
+python3 -m http.server 8765 -d _site
+```
 
 ## Ücretsiz yayın: GitHub Pages
 
@@ -44,3 +54,39 @@ Sayfadaki avatar `index.html` içinde çizilmiş, takım elbiseli küçük bir o
 ## İkonlar
 
 Yetenekler ızgarasındaki logolar [Simple Icons](https://simpleicons.org) setinden (CC0), `images/icons/` içinde. Markalar sahiplerine aittir. AWS ve OpenAI logoları Simple Icons'ta artık yok, bu yüzden AWS yazıyla gösteriliyor.
+
+## Blog
+
+Yazılar `blog/posts/` içinde Markdown dosyaları. Yeni yazı için bir `.md` dosyası ekle ve push'la:
+
+```markdown
+---
+title: Yazının başlığı
+date: 2026-12-19
+summary: Listede ve arama sonuçlarında görünen tek cümle.
+lang: tr
+---
+Metin burada. ## başlık, listeler, `kod`, ```kod blokları```, tablolar ve [linkler](https://...) çalışır.
+```
+
+Dosya adı adres olur (`docker-notlari.md` → `/blog/docker-notlari/`). Adı `_` ile başlayan dosyalar taslaktır, yayınlanmaz. `scripts/blog.mjs` blog sayfalarını, RSS akışını (`/blog/feed.xml`) ve `sitemap.xml` dosyasını üretir; dışarıdan paket indirmez.
+
+## Proje sayfası
+
+`/projects/orbitron/` sayfası `scripts/orbitron.mjs` içinden üretilir. Metinler İngilizce ve Türkçe yan yana durur, dil düğmesine göre biri gösterilir.
+
+## Google'da görünmek
+
+`robots.txt`, `sitemap.xml`, canonical linkler ve schema.org verisi (kişi, blog yazısı, proje) hazır. Search Console'a eklemek için:
+
+1. https://search.google.com/search-console adresinde **URL öneki** olarak `https://bugrasurucu.github.io/` ekle.
+2. Doğrulama için **HTML dosyası** yöntemini seç, indirdiğin `googleXXXX.html` dosyasını bu reponun köküne koy ve push'la (workflow `google*.html` dosyalarını yayına kopyalar). Sonra **Doğrula**'ya bas.
+3. **Site haritaları** bölümüne `sitemap.xml` yaz ve gönder.
+
+## Dile göre CV
+
+Butonlar `main.js` içindeki `CV` ayarına göre dosya seçer. Şu an iki dilde de İngilizce CV iner. Türkçe PDF'i repoya ekleyince (ör. `Bugrahan_Surucu_cv_tr.pdf`) `tr: null` yerine dosya adını yaz ve deploy workflow'undaki dosya listelerine ekle.
+
+## Yazı tipi
+
+Gabarito (SIL Open Font License) `fonts/` içinde, sitenin kendisinden yükleniyor.

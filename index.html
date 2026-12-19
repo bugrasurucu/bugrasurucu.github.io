@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buğrahan Sürücü, DevOps Engineer</title>
   <meta name="description" content="Buğrahan Sürücü, DevOps Engineer. Linux, CI/CD automation, cloud infrastructure, containers, and AI agents and tools in everyday DevOps work.">
+  <link rel="canonical" href="https://bugrasurucu.github.io/">
+  <link rel="alternate" type="application/rss+xml" title="Buğrahan Sürücü, blog" href="/blog/feed.xml">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Buğrahan Sürücü", "jobTitle": "DevOps Engineer", "url": "https://bugrasurucu.github.io/", "image": "https://bugrasurucu.github.io/og.png", "worksFor": {"@type": "Organization", "name": "Orion Innovation"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Erciyes Üniversitesi"}, "knowsAbout": ["DevOps", "CI/CD", "Jenkins", "GitHub Actions", "Kubernetes", "Docker", "Terraform", "OpenTofu", "AWS", "Linux", "AI agents"], "sameAs": ["https://github.com/bugrasurucu", "https://www.linkedin.com/in/bugrahansurucu", "https://medium.com/@bugrasurucu"]}</script>
   <meta name="theme-color" content="#cfe3f3">
   <meta property="og:title" content="Buğrahan Sürücü, DevOps Engineer">
   <meta property="og:description" content="DevOps engineer working on CI/CD, cloud infrastructure and containers, with AI agents and tools as part of the job.">
@@ -24,10 +27,8 @@
     })();
   </script>
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=7">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -157,7 +158,7 @@
           <p class="lede" data-i18n="hero.lede">I keep build and release pipelines running, track down what breaks them, and make development infrastructure more reliable. I work across Linux, CI/CD, cloud and containers, and I use AI agents and tools every day to automate the repetitive parts.</p>
           <p class="hero-actions">
             <a class="btn btn-solid" href="#contact" data-i18n="hero.cta">Get in touch</a>
-            <a class="btn" href="Bugrahan_Surucu_cv.pdf" data-i18n="hero.cv">Download CV</a>
+            <a class="btn" href="Bugrahan_Surucu_cv.pdf" data-cv data-i18n="hero.cv">Download CV</a>
           </p>
         </div>
       </div>
@@ -264,7 +265,7 @@
 
           <p data-i18n="orb.p2">After release, a watcher probes every app. Two failed checks open an incident: it restarts the container, raises the memory limit after an out-of-memory kill, then rolls back to the last healthy image. Every result is marked as real, not run, or held, so nothing is invented.</p>
           <p class="stack">NestJS 11, Next.js 16, PostgreSQL, Redis, Socket.IO, Docker, OpenTofu, Checkov, Hadolint, Prometheus, Grafana, Helm, GitHub Actions</p>
-          <p class="links"><a href="https://github.com/bugrasurucu/autonomous-devops-platform" data-i18n="orb.link">Source on GitHub</a></p>
+          <p class="links"><a href="projects/orbitron/" data-i18n="orb.more">Architecture and details</a> <a href="https://github.com/bugrasurucu/autonomous-devops-platform" data-i18n="orb.link">Source on GitHub</a></p>
         </article>
 
         <article class="project tilt">
@@ -345,7 +346,7 @@
             <time datetime="2024-08-21">21.08.2024</time>
           </li>
         </ul>
-        <p class="links"><a href="https://medium.com/@bugrasurucu" data-i18n="writing.all">All posts on Medium</a></p>
+        <p class="links"><a href="blog/" data-i18n="writing.blog">Short notes on my blog</a> <a href="https://medium.com/@bugrasurucu" data-i18n="writing.all">All posts on Medium</a></p>
       </div>
     </section>
 
@@ -366,7 +367,7 @@
           <li><a class="ico-link" href="https://www.linkedin.com/in/bugrahansurucu" style="--icon:url(images/icons/linkedin.svg);--brand:#0a66c2">LinkedIn</a></li>
           <li><a class="ico-link" href="https://github.com/bugrasurucu" style="--icon:url(images/icons/github.svg);--brand:#181717">GitHub</a></li>
           <li><a class="ico-link" href="https://medium.com/@bugrasurucu" style="--icon:url(images/icons/medium.svg);--brand:#000000">Medium</a></li>
-          <li><a class="ico-link" href="Bugrahan_Surucu_cv.pdf" style="--icon:url(images/icons/cv.svg);--brand:#c0392b" data-i18n="contact.cv">CV (PDF)</a></li>
+          <li><a class="ico-link" href="Bugrahan_Surucu_cv.pdf" data-cv style="--icon:url(images/icons/cv.svg);--brand:#c0392b" data-i18n="contact.cv">CV (PDF)</a></li>
         </ul>
         <form class="msg-form" id="msg-form" action="https://formsubmit.co/bugrasurucu.dev@gmail.com" method="POST">
           <h3 class="msg-h" data-i18n="form.h">Or send a message from here</h3>
@@ -398,6 +399,6 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=6"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
