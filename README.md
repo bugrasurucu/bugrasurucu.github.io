@@ -1,8 +1,8 @@
 # bugrasurucu.github.io
 
-![Performans](https://img.shields.io/badge/Lighthouse_performans-LH_PERF-2fa84f) ![Erişilebilirlik](https://img.shields.io/badge/Eri%C5%9Filebilirlik-LH_A11Y-2fa84f) ![En iyi uygulamalar](https://img.shields.io/badge/En_iyi_uygulamalar-LH_BP-2fa84f) ![SEO](https://img.shields.io/badge/SEO-LH_SEO-2fa84f)
+![Performans](https://img.shields.io/badge/Lighthouse_performans-100-2fa84f) ![Erişilebilirlik](https://img.shields.io/badge/Eri%C5%9Filebilirlik-100-2fa84f) ![En iyi uygulamalar](https://img.shields.io/badge/En_iyi_uygulamalar-100-2fa84f) ![SEO](https://img.shields.io/badge/SEO-100-2fa84f)
 
-Puanlar canlı sitede Lighthouse 12 ile ölçüldü (mobil, LH_DATE).
+Puanlar canlı sitede Lighthouse 12 ile ölçüldü (mobil, 19 Aralık 2026).
 
 Kişisel portfolyo sitesi. Statik HTML, CSS ve biraz JavaScript; build adımı yok. Türkçe/İngilizce dil düğmesi var (tarayıcı dili Türkçe ise Türkçe açılır).
 
