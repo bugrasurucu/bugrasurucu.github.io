@@ -30,7 +30,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -50,12 +50,14 @@
       <a href="blog/">Blog</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
-    <button class="tbtn" type="button" id="term-open" aria-label="Open terminal" title="Terminal ( ` )">&gt;_</button>
-    <button class="theme" type="button" id="theme" aria-label="Switch to dark mode" aria-pressed="false">
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
-    </button>
-    <button class="lang" type="button" id="lang" aria-label="Türkçe'ye geç">TR</button>
+    <div class="tools">
+      <button class="tbtn" type="button" id="term-open" aria-label="Open terminal" title="Terminal ( ` )">&gt;_</button>
+      <button class="theme" type="button" id="theme" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+      <button class="lang" type="button" id="lang" aria-label="Türkçe'ye geç">TR</button>
+    </div>
   </header>
 
   <main id="main">
@@ -164,6 +166,11 @@
             <a class="btn btn-solid" href="#contact" data-i18n="hero.cta">Get in touch</a>
             <a class="btn" href="Bugrahan_Surucu_cv.pdf" data-cv data-i18n="hero.cv">Download CV</a>
           </p>
+          <ul class="hero-facts">
+            <li><b>Orion Innovation</b><span data-i18n="fact.1">DevOps Engineer since July 2025</span></li>
+            <li><b data-i18n="fact.2b">Up to 25%</b><span data-i18n="fact.2">faster builds from pipeline work</span></li>
+            <li><b data-i18n="fact.3b">Open to work</b><span data-i18n="fact.3">DevOps, cloud and SRE roles</span></li>
+          </ul>
         </div>
       </div>
     </section>
@@ -335,26 +342,27 @@
       </dl>
     </section>
 
-    <section class="block" id="terminal" aria-labelledby="terminal-h">
-      <h2 id="terminal-h" data-i18n="term.h">Terminal</h2>
-      <div>
-        <p class="term-lede" data-i18n="term.lede">Prefer a shell? Ask it about me. Try whoami, kubectl get skills or help.</p>
-        <div class="term" id="term">
-          <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><b>bugra@portfolio: ~</b></div>
-          <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
-          <form class="term-in" id="term-form" autocomplete="off">
-            <label for="term-cmd" class="term-ps">bugra@portfolio:~$</label>
-            <input id="term-cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" aria-label="Command">
-            <button class="term-run" type="submit" data-i18n="term.run">Run</button>
-          </form>
-          <div class="term-chips" id="term-chips"></div>
-        </div>
-      </div>
-    </section>
-
     <section class="block" id="ask" aria-labelledby="ask-h">
       <h2 id="ask-h" data-i18n="ask.h">Ask me</h2>
       <div>
+        <div class="view-switch" id="ask-switch" role="group" aria-label="Mode">
+          <button type="button" data-mode="ask" aria-pressed="true" data-i18n="ask.mode">Question</button>
+          <button type="button" data-mode="term" aria-pressed="false">Terminal</button>
+        </div>
+        <div class="ask-mode" id="mode-term" hidden>
+          <p class="term-lede" id="terminal" data-i18n="term.lede">Prefer a shell? Ask it about me. Try whoami, kubectl get skills or help.</p>
+        <div class="term" id="term">
+            <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><b>bugra@portfolio: ~</b></div>
+            <div class="term-out" id="term-out" role="log" aria-live="polite"></div>
+            <form class="term-in" id="term-form" autocomplete="off">
+              <label for="term-cmd" class="term-ps">bugra@portfolio:~$</label>
+              <input id="term-cmd" name="cmd" type="text" spellcheck="false" autocapitalize="off" aria-label="Command">
+              <button class="term-run" type="submit" data-i18n="term.run">Run</button>
+            </form>
+            <div class="term-chips" id="term-chips"></div>
+          </div>
+        </div>
+        <div class="ask-mode" id="mode-ask">
         <p class="term-lede" data-i18n="ask.lede">Questions about my work get answers from my CV, right here in your browser. No AI service, nothing is sent anywhere.</p>
         <div class="ask">
           <div class="ask-log" id="ask-log" role="log" aria-live="polite"></div>
@@ -371,16 +379,17 @@
           </div>
         </div>
       </div>
+      </div>
     </section>
 
     <section class="block" id="play" aria-labelledby="play-h">
       <h2 id="play-h" data-i18n="play.h">Playground</h2>
       <div>
         <ul class="playground">
-          <li><a href="status/"><b data-i18n="play.s">Live DevOps panel</b><span data-i18n="play.sd">This site's own deploys, durations and uptime, straight from GitHub Actions.</span></a></li>
-          <li><a href="play/"><b data-i18n="play.g">Bug hunt</b><span data-i18n="play.gd">Jump across the server racks and catch the bugs before they reach production.</span></a></li>
-          <li><a href="datacenter/"><b data-i18n="play.d">3D data center</b><span data-i18n="play.dd">The block figure in a small server room you can turn around with your mouse.</span></a></li>
-          <li><a href="lab/"><b data-i18n="play.l">Architecture lab</b><span data-i18n="play.ld">Drag a small infrastructure together, connect it and watch it deploy.</span></a></li>
+          <li><a href="status/"><span class="pg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3"/></svg></span><b data-i18n="play.s">Live DevOps panel</b><span data-i18n="play.sd">This site's own deploys, durations and uptime, straight from GitHub Actions.</span></a></li>
+          <li><a href="play/"><span class="pg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="13" rx="5" ry="6"/><path d="M12 7V19M7 10 3 8M17 10l4-2M7 15H3M17 15h4M9 7 7.5 4.5M15 7l1.5-2.5"/></svg></span><b data-i18n="play.g">Bug hunt</b><span data-i18n="play.gd">Jump across the server racks and catch the bugs before they reach production.</span></a></li>
+          <li><a href="datacenter/"><span class="pg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 7v10l-9 5-9-5V7Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><b data-i18n="play.d">3D data center</b><span data-i18n="play.dd">The block figure in a small server room you can turn around with your mouse.</span></a></li>
+          <li><a href="lab/"><span class="pg-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="7" height="6" rx="1.5"/><rect x="15" y="3" width="7" height="6" rx="1.5"/><rect x="8.5" y="15" width="7" height="6" rx="1.5"/><path d="M9 6h6M5.5 9v3.5H12V15M18.5 9v3.5H12"/></svg></span><b data-i18n="play.l">Architecture lab</b><span data-i18n="play.ld">Drag a small infrastructure together, connect it and watch it deploy.</span></a></li>
         </ul>
         <p class="play-hint" data-i18n="play.hint">Tip: press ` anywhere for a terminal. And some old cheat codes still work here.</p>
       </div>
@@ -442,9 +451,24 @@
   </main>
 
   <footer class="foot" id="foot">
-    <p>© 2026 Buğrahan Sürücü</p>
-    <p class="foot-meta" data-i18n="foot.meta">Static HTML and CSS, deployed by GitHub Actions.</p>
-    <p class="foot-badge"><a href="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml"><img src="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml/badge.svg" alt="Uptime check status" width="110" height="20" loading="lazy"></a></p>
+    <div class="foot-brand">
+      <img src="logo.svg?v=4" alt="" width="40" height="40" loading="lazy">
+      <div>
+        <p class="foot-name">Buğrahan Sürücü</p>
+        <p class="foot-meta" data-i18n="foot.meta">Static HTML and CSS, deployed by GitHub Actions.</p>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="Footer">
+      <a href="blog/">Blog</a>
+      <a href="status/" data-i18n="foot.status">Status</a>
+      <a href="https://github.com/bugrasurucu">GitHub</a>
+      <a href="https://www.linkedin.com/in/bugrahansurucu">LinkedIn</a>
+      <a href="blog/feed.xml">RSS</a>
+    </nav>
+    <div class="foot-end">
+      <p class="foot-badge"><a href="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml"><img src="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml/badge.svg" alt="Uptime check status" width="110" height="20" loading="lazy"></a></p>
+      <p>© 2026</p>
+    </div>
   </footer>
 
   <div class="buddy" id="buddy" aria-hidden="true">
@@ -452,7 +476,7 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=11"></script>
-  <script src="extras.js?v=11"></script>
+  <script src="main.js?v=12"></script>
+  <script src="extras.js?v=12"></script>
 </body>
 </html>

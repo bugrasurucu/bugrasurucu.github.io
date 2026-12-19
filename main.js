@@ -37,6 +37,13 @@ const tr = {
   "orb.link": "GitHub'da kaynak kodu",
   "orb.more": "Mimari ve detaylar",
   "ask.h": "Bana sor",
+  "ask.mode": "Soru",
+  "fact.1": "Temmuz 2025'ten beri DevOps Mühendisi",
+  "fact.2b": "%25'e kadar",
+  "fact.2": "pipeline çalışmasıyla daha hızlı build",
+  "fact.3b": "İşe açığım",
+  "fact.3": "DevOps, bulut ve SRE rolleri",
+  "foot.status": "Durum",
   "view.timeline": "Zaman çizelgesi",
   "ask.lede": "İşimle ilgili sorular burada, tarayıcında CV'mden cevaplanıyor. Yapay zekâ servisi yok, hiçbir şey bir yere gönderilmiyor.",
   "ask.label": "Sorun",
@@ -661,10 +668,24 @@ fetch("repos.json", { cache: "no-cache" })
   render();
   document.getElementById("lang")?.addEventListener("click", () => setTimeout(render, 0));
   const tl = document.querySelector(".timeline"), gl = document.getElementById("gitlog");
-  document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => {
+  document.querySelectorAll("#work .view-switch button").forEach((b) => b.addEventListener("click", () => {
     const git = b.dataset.view === "gitlog";
     tl.hidden = git; gl.hidden = !git;
-    document.querySelectorAll(".view-switch button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    document.querySelectorAll("#work .view-switch button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
     if (git) [...out.children].forEach((r, i) => { r.style.animationDelay = `${i * 45}ms`; });
+  }));
+})();
+
+// Ask me: switch between the question box and the terminal.
+(() => {
+  const sw = document.getElementById("ask-switch");
+  if (!sw) return;
+  const btns = sw.querySelectorAll("button");
+  btns.forEach((b) => b.addEventListener("click", () => {
+    const term = b.dataset.mode === "term";
+    document.getElementById("mode-term").hidden = !term;
+    document.getElementById("mode-ask").hidden = term;
+    btns.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    (term ? document.getElementById("term-cmd") : document.getElementById("ask-q"))?.focus({ preventScroll: true });
   }));
 })();

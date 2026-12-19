@@ -188,6 +188,21 @@
     if (pos === seq.length) { pos = 0; toggleRetro(); }
   });
 
+  // ---------- Header: shadow once scrolled, and mark the section in view ----------
+  const top = document.querySelector(".top");
+  if (top) {
+    const onScroll = () => top.classList.toggle("is-scrolled", scrollY > 8);
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    const links = [...top.querySelectorAll('nav a[href^="#"]')];
+    const map = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]).filter(([id]) => document.getElementById(id)));
+    if (map.size && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) links.forEach((a) => a.classList.toggle("is-here", a === map.get(e.target.id))); });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      document.querySelectorAll("main > section[id]").forEach((s) => io.observe(s));
+    }
+  }
+
   // ---------- Installable app ----------
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
   let installEvt = null;
