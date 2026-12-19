@@ -125,6 +125,16 @@ ${tools.map(([en, tr, list]) => `        <div><h3>${bi(en, tr)}</h3><ul>${list.m
 ${rules.map(([en, tr, den, dtr]) => `        <li><strong>${bi(en, tr)}</strong> ${bi(den, dtr)}</li>`).join("\n")}
       </ul>
 
+      <h2>${bi("What I learned", "Öğrendiklerim")}</h2>
+      <ul>
+        <li><strong>${bi("A demo that always passes is worse than no demo.", "Her zaman geçen bir demo, hiç demo olmamasından kötü.")}</strong> ${bi("It hides the failures the product exists to catch, so every result now says whether it ran.", "Ürünün yakalamak için var olduğu hataları saklıyor; bu yüzden artık her sonuç gerçekten çalışıp çalışmadığını söylüyor.")}</li>
+        <li><strong>${bi("Give each part the least it needs.", "Her parçaya ihtiyacı kadarını ver.")}</strong> ${bi("Moving the Docker socket out of the API into a narrow runner shrank the worst case of an API bug from the whole host to a few allowed calls.", "Docker soketini API'den dar bir runner'a taşımak, bir API hatasının en kötü sonucunu bütün sunucudan birkaç izinli çağrıya indirdi.")}</li>
+        <li><strong>${bi("Test against real services.", "Gerçek servislere karşı test et.")}</strong> ${bi("Real PostgreSQL found migration files with pasted error output; real browsers found low-contrast text and a rate limit reported as access denied.", "Gerçek PostgreSQL içine hata çıktısı yapıştırılmış migration dosyalarını, gerçek tarayıcılar düşük kontrastlı yazıları ve erişim reddi diye raporlanan bir hız limitini buldu.")}</li>
+        <li><strong>${bi("Deleting code is progress.", "Kod silmek de ilerlemek.")}</strong> ${bi("The rewrite that made the pipeline honest removed about 10,000 more lines than it added.", "Pipeline'ı dürüst yapan yeniden yazım, eklediğinden yaklaşık 10.000 satır fazla sildi.")}</li>
+        <li><strong>${bi("Let tools decide and the model explain.", "Kararı araçlar versin, model açıklasın.")}</strong> ${bi("Verdicts come from tool output. The model is optional and writes a short review on top of real results.", "Sonuçlar araç çıktısından geliyor. Model isteğe bağlı ve gerçek sonuçların üstüne kısa bir değerlendirme yazıyor.")}</li>
+      </ul>
+      <p>${bi('The whole story, from the first commit to the rewrite: <a href="/blog/orbitron-agents-that-show-their-work/">Building Orbitron</a>.', 'İlk commit\'ten yeniden yazıma bütün hikâye: <a href="/blog/orbitron-agents-that-show-their-work/">Orbitron\'u yapmak</a>.')}</p>
+
       <h2>${bi("Next", "Sırada")}</h2>
       <ol>
         <li>${bi("Apply to real cloud accounts from the runner, with short-lived OIDC credentials, behind the same approval.", "Aynı onayın arkasında, kısa ömürlü OIDC kimlik bilgileriyle runner'dan gerçek bulut hesaplarına apply.")}</li>

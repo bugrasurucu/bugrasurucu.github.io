@@ -71,7 +71,7 @@ lang: tr
 Metin burada. ## başlık, listeler, `kod`, ```kod blokları```, tablolar ve [linkler](https://...) çalışır.
 ```
 
-Dosya adı adres olur (`docker-notlari.md` → `/blog/docker-notlari/`). Adı `_` ile başlayan dosyalar taslaktır, yayınlanmaz. `scripts/blog.mjs` blog sayfalarını, RSS akışını (`/blog/feed.xml`) ve `sitemap.xml` dosyasını üretir; dışarıdan paket indirmez.
+Dosya adı adres olur (`docker-notlari.md` → `/blog/docker-notlari/`). Bir yazının iki dili varsa `docker-notlari.en.md` ve `docker-notlari.tr.md` olarak yaz: ikisi aynı adreste durur ve sitedeki TR/EN düğmesi hangisinin görüneceğini seçer. Tek dilli yazılarda `lang:` başlığı dili söyler. Görsel eklemek için kendi satırında `![açıklama](/images/dosya.png =800x400 "alt yazı")` kullan. Adı `_` ile başlayan dosyalar taslaktır, yayınlanmaz. `scripts/blog.mjs` blog sayfalarını, RSS akışını (`/blog/feed.xml`) ve `sitemap.xml` dosyasını üretir; dışarıdan paket indirmez.
 
 ## Proje sayfası
 

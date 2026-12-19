@@ -696,3 +696,6 @@ main li a.repo { background-image: none; }
 .foot-badge { margin: 0; line-height: 0; }
 .foot-badge a { background-image: none !important; }
 .foot-badge img { height: 20px; width: auto; }
+.post-list .post > a { flex: 1; }
+.page-meta .read::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; margin: 0 0.6rem 0.2em; vertical-align: middle; }
+.lang-note { margin: 0 0 1.25rem; padding: 0.5rem 0.9rem; border-radius: 12px; background: var(--sky); font-size: 0.92rem; display: inline-block; }
