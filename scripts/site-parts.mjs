@@ -1,6 +1,6 @@
 // Shared header, footer and <head> for pages outside the home page.
 export const SITE = "https://bugrasurucu.github.io";
-export const V = "9";
+export const V = "10";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -33,6 +33,8 @@ export function head({ title, description, path, type = "website", extra = "", a
     })();
   </script>
   <link rel="icon" href="/favicon.svg?v=4" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="alternate" type="application/rss+xml" title="Buğrahan Sürücü, blog" href="/blog/feed.xml">
   <link rel="preload" href="/fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css?v=${V}">

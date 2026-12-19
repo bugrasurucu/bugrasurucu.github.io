@@ -1,0 +1,22 @@
+{
+  "name": "Buğrahan Sürücü, DevOps Engineer",
+  "short_name": "Buğrahan",
+  "description": "Portfolio, blog and playground of Buğrahan Sürücü, DevOps engineer.",
+  "id": "/",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbfbf8",
+  "theme_color": "#cfe3f3",
+  "lang": "en",
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/images/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Blog", "url": "/blog/", "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Bug hunt", "url": "/play/", "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Live DevOps panel", "url": "/status/", "icons": [{ "src": "/images/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

@@ -27,8 +27,10 @@
     })();
   </script>
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=10">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -193,6 +195,11 @@
 
     <section class="block" id="work" aria-labelledby="work-h">
       <h2 id="work-h" data-i18n="work.h">Work</h2>
+      <div class="work-wrap">
+      <div class="view-switch" role="group" aria-label="View">
+        <button type="button" data-view="timeline" aria-pressed="true" data-i18n="view.timeline">Timeline</button>
+        <button type="button" data-view="gitlog" aria-pressed="false">git log</button>
+      </div>
       <ol class="timeline">
         <li class="stage running">
           <div class="when"><span data-i18n="work.now">July 2025 to now</span></div>
@@ -239,6 +246,11 @@
           </div>
         </li>
       </ol>
+      <div class="gitlog term" id="gitlog" hidden>
+        <div class="term-bar" aria-hidden="true"><span></span><span></span><span></span><b>~/career $ git log --graph --oneline --all</b></div>
+        <pre class="gitlog-out" id="gitlog-out"></pre>
+      </div>
+      </div>
     </section>
 
     <section class="block" id="projects" aria-labelledby="projects-h">
@@ -367,6 +379,7 @@
         <ul class="playground">
           <li><a href="status/"><b data-i18n="play.s">Live DevOps panel</b><span data-i18n="play.sd">This site's own deploys, durations and uptime, straight from GitHub Actions.</span></a></li>
           <li><a href="play/"><b data-i18n="play.g">Bug hunt</b><span data-i18n="play.gd">Jump across the server racks and catch the bugs before they reach production.</span></a></li>
+          <li><a href="datacenter/"><b data-i18n="play.d">3D data center</b><span data-i18n="play.dd">The block figure in a small server room you can turn around with your mouse.</span></a></li>
           <li><a href="lab/"><b data-i18n="play.l">Architecture lab</b><span data-i18n="play.ld">Drag a small infrastructure together, connect it and watch it deploy.</span></a></li>
         </ul>
         <p class="play-hint" data-i18n="play.hint">Tip: press ` anywhere for a terminal. And some old cheat codes still work here.</p>
@@ -439,7 +452,7 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=9"></script>
-  <script src="extras.js?v=9"></script>
+  <script src="main.js?v=10"></script>
+  <script src="extras.js?v=10"></script>
 </body>
 </html>

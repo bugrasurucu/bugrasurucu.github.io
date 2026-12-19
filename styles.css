@@ -737,7 +737,7 @@ dialog.tmode[open] { animation: tmode-in .25s cubic-bezier(.3, 1.4, .5, 1); }
 .ask-chips button { font: inherit; font-size: 0.85rem; font-weight: 600; color: var(--ink); background: var(--sky); border: 0; border-radius: 999px; padding: 0.35rem 0.8rem; cursor: pointer; }
 .ask-chips button:hover { background: var(--amber); color: #2a1c14; }
 
-.playground { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.85rem; max-width: 50rem; }
+.playground { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem; max-width: 50rem; }
 .playground a { display: grid; gap: 0.35rem; height: 100%; padding: 1.1rem 1.2rem; border-radius: 20px; background: var(--card); text-decoration: none; transition: translate .25s ease, box-shadow .25s ease; }
 .playground a:hover { translate: 0 -3px; box-shadow: 0 18px 32px -24px rgba(26, 20, 16, .5); }
 .playground b { font-size: 1.1rem; }
@@ -850,3 +850,59 @@ html.retro body::after { content: ""; position: fixed; inset: 0; pointer-events:
 @media (max-width: 760px) { .playground { grid-template-columns: 1fr; } }
 .lab-empty[hidden] { display: none; }
 @media (max-width: 760px) { .lab-node { font-size: 0.72rem; white-space: normal; max-width: 6.6rem; line-height: 1.15; padding: 0.35rem 0.9rem 0.35rem 0.4rem; gap: 0.35rem; } .lab-node .ic { width: 1.3rem; height: 1.3rem; font-size: 0.8rem; } }
+
+/* Work: timeline or git log */
+.view-switch { display: inline-flex; gap: 0.25rem; padding: 0.25rem; margin-bottom: 1.25rem; background: var(--card); border-radius: 999px; }
+.view-switch button { font: 600 0.9rem var(--font); color: var(--muted); background: none; border: 0; border-radius: 999px; padding: 0.35rem 0.9rem; cursor: pointer; }
+.view-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.view-switch button[data-view="gitlog"] { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.85rem; }
+.gitlog { max-width: 52rem; }
+.gitlog-out { margin: 0; padding: 1rem 1.1rem 1.2rem; white-space: normal; font: 0.86rem/1.75 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: #e9e1d6; }
+.gl-row { display: grid; grid-template-columns: 4ch 1fr; animation: gl-in .35s ease both; }
+.gl-graph { white-space: pre; }
+.gl-text { min-width: 0; }
+@keyframes gl-in { from { opacity: 0; translate: -6px 0; } }
+@media (prefers-reduced-motion: reduce) { .gl-row { animation: none; } }
+.gl-graph { color: #f6b247; }
+.gl-hash { color: #d9a441; }
+.gl-ref { color: #6cc28a; font-weight: 700; }
+.gl-date { color: #8fa3b8; margin-left: 1ch; }
+.gl-date::before { content: "· "; }
+
+/* 3D data center */
+.dc { position: relative; height: clamp(22rem, 58vw, 34rem); margin-top: 2rem; border-radius: 24px; border: 3px solid var(--ink); overflow: hidden; perspective: 1100px; perspective-origin: 50% 35%; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  background: radial-gradient(ellipse at 50% 30%, var(--sky-2), var(--sky) 70%); transition: background .5s; }
+.dc.grab { cursor: grabbing; }
+.dc-world { position: absolute; left: 50%; top: 55%; width: 0; height: 0; transform-style: preserve-3d; }
+.dc-box { position: absolute; transform-style: preserve-3d; }
+.dc-face { position: absolute; box-sizing: border-box; border: 2.5px solid var(--ink); backface-visibility: hidden; }
+.dc-floor { position: absolute; width: 520px; height: 520px; left: -260px; top: -260px; transform: rotateX(90deg); border-radius: 18px; border: 3px solid var(--ink);
+  background: var(--paper) repeating-linear-gradient(0deg, transparent 0 51px, var(--rule) 51px 52px), var(--paper) repeating-linear-gradient(90deg, transparent 0 51px, var(--rule) 51px 52px); background-blend-mode: multiply; }
+.rack .dc-face { background: #3a4257; }
+.rack .dc-face.side { background: #2c3345; }
+.rack .dc-face.lid { background: #4a5470; }
+.rack .dc-face.front { background: #232838; display: flex; flex-direction: column; gap: 6px; padding: 8px 7px; }
+.dc-unit { flex: 1; border-radius: 3px; background: #3d465e; position: relative; }
+.dc-led { position: absolute; right: 5px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #6cc28a; box-shadow: 0 0 6px #6cc28a; animation: dc-blink 1.4s steps(2) infinite; }
+.dc-led.warn { background: #f6b247; box-shadow: 0 0 6px #f6b247; }
+@keyframes dc-blink { 50% { opacity: .25; } }
+.tray .dc-face { background: var(--amber); }
+.desk .dc-face { background: var(--card); }
+.desk .dc-face.lid { background: color-mix(in srgb, var(--amber) 55%, var(--card)); }
+.screen .dc-face { background: var(--ink); }
+.screen .dc-face.front { background: #14110f; color: #6cc28a; font: 700 7px/1.2 ui-monospace, Menlo, monospace; padding: 5px; }
+.dc-figure { position: absolute; left: 0; top: 0; width: 92px; transform-style: preserve-3d; cursor: pointer; }
+.dc-figure .avatar { width: 100%; }
+.dc-figure .stage-disc, .dc-figure .bubble { display: none; }
+.dc-figure.hop .avatar { animation: dc-hop .6s cubic-bezier(.3, 0, .3, 1); }
+@keyframes dc-hop { 40% { translate: 0 -40px; } }
+.dc.lights-off { background: radial-gradient(ellipse at 50% 30%, #1d2533, #0c0f15 75%); }
+.dc.lights-off .dc-floor { background: #10141c; }
+.dc.lights-off .desk .dc-face, .dc.lights-off .tray .dc-face { filter: brightness(.45); }
+.dc.lights-off .dc-figure .avatar { filter: brightness(.7); }
+.dc-bar { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
+.dc-bar .btn { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.dc-bar .btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+@media (prefers-reduced-motion: reduce) { .dc-led { animation: none; } }
+.install-btn { font: 700 0.9rem var(--font); color: var(--ink); background: var(--card); border: 2px solid var(--ink); border-radius: 999px; padding: 0.4rem 0.9rem; cursor: pointer; }
+.install-btn:hover { background: var(--amber); }

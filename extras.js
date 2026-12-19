@@ -188,6 +188,20 @@
     if (pos === seq.length) { pos = 0; toggleRetro(); }
   });
 
+  // ---------- Installable app ----------
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("/sw.js").catch(() => {});
+  let installEvt = null;
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); installEvt = e;
+    const foot = document.querySelector(".foot");
+    if (!foot || document.getElementById("install")) return;
+    const p = document.createElement("p"); const b = document.createElement("button");
+    b.id = "install"; b.type = "button"; b.className = "install-btn";
+    b.textContent = TR() ? "Uygulama olarak yükle" : "Install as an app";
+    b.addEventListener("click", async () => { installEvt.prompt(); await installEvt.userChoice; p.remove(); });
+    p.append(b); foot.append(p);
+  });
+
   // ---------- Ask section on the home page ----------
   const form = document.getElementById("ask-form");
   if (form) {

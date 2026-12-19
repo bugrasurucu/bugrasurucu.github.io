@@ -37,6 +37,7 @@ const tr = {
   "orb.link": "GitHub'da kaynak kodu",
   "orb.more": "Mimari ve detaylar",
   "ask.h": "Bana sor",
+  "view.timeline": "Zaman çizelgesi",
   "ask.lede": "İşimle ilgili sorular burada, tarayıcında CV'mden cevaplanıyor. Yapay zekâ servisi yok, hiçbir şey bir yere gönderilmiyor.",
   "ask.label": "Sorun",
   "ask.ph": "Hangi projelerde Kubernetes kullandın?",
@@ -51,6 +52,8 @@ const tr = {
   "play.g": "Bug avı",
   "play.gd": "Sunucu kabinlerinin üstünden zıpla, bug'ları production'a ulaşmadan yakala.",
   "play.l": "Mimari laboratuvarı",
+  "play.d": "3D veri merkezi",
+  "play.dd": "Blok figür, fareyle çevirebileceğin küçük bir sunucu odasında.",
   "play.ld": "Sürükle bırakla küçük bir altyapı kur, bağla ve deploy edilişini izle.",
   "play.hint": "İpucu: her yerde ` (Türkçe klavyede \") tuşuna basınca terminal açılır. Bir de eski hile kodlarından biri burada hâlâ çalışıyor.",
   "repos.h": "GitHub'daki diğer projeler",
@@ -611,3 +614,57 @@ fetch("repos.json", { cache: "no-cache" })
     document.getElementById("more-repos").hidden = false;
   })
   .catch(() => {});
+
+// Career as `git log --graph`. Facts are the same as the timeline above; hashes are decoration.
+(() => {
+  const out = document.getElementById("gitlog-out");
+  if (!out) return;
+  const rows = [
+    ["*", "5e1d0c7", "HEAD -> main", "Open to new DevOps roles", "Yeni DevOps rollerine açık", "now", "şimdi"],
+    ["| *", "9a3c2f1", "orbitron", "Rewrite: every result says whether it really ran", "Yeniden yazım: her sonuç gerçekten çalışıp çalışmadığını söylüyor", "Dec 2026", "Ara 2026"],
+    ["| *", "2b7e4d0", "", "First commit of Orbitron, an AI DevOps platform", "Yapay zekâ DevOps platformu Orbitron'un ilk commit'i", "Mar 2026", "Mar 2026"],
+    ["|/", ""],
+    ["*", "c41f8a2", "", "Build performance up to 25% faster at Orion", "Orion'da build performansı %25'e kadar hızlandı", "", ""],
+    ["*", "8d02b6e", "", "Merge branch 'orion-intern': DevOps Engineer, Orion Innovation", "Merge branch 'orion-intern': DevOps Mühendisi, Orion Innovation", "Jul 2025", "Tem 2025"],
+    ["|\\", ""],
+    ["| *", "7f19a3c", "orion-intern", "Jenkins agents, build nodes and distributed CI troubleshooting", "Jenkins agent'ları, build node'ları ve dağıtık CI sorun giderme", "Jan 2025", "Oca 2025"],
+    ["| *", "41d0a9e", "", "Artifact retention policies, cleanup and rebuilds with Jenkins", "Artifact saklama politikaları, Jenkins ile temizlik ve yeniden kurulum", "", ""],
+    ["| *", "1c8e5f3", "", "Start: DevOps Engineer Intern, JFrog Artifactory administration", "Başlangıç: DevOps Mühendisi Stajyer, JFrog Artifactory yönetimi", "Oct 2024", "Eki 2024"],
+    ["|/", ""],
+    ["*", "3a6b9e0", "", "Merge branch 'erciyes': B.Sc. Computer Engineering", "Merge branch 'erciyes': Bilgisayar Mühendisliği lisans", "2024", "2024"],
+    ["|\\", ""],
+    ["| *", "0f7c3b9", "kocasinan", "System Engineer Intern: VMware, Hyper-V, Linux and Windows Server", "Sistem Mühendisi Stajyer: VMware, Hyper-V, Linux ve Windows Server", "Feb 2024", "Şub 2024"],
+    ["| *", "6d4e2a8", "", "Huawei Cloud Acceleration Program: VPC, ECS and security", "Huawei Cloud Acceleration Programı: VPC, ECS ve güvenlik", "", ""],
+    ["| *", "e2a71d4", "erciyes", "Start Computer Engineering, Erciyes University", "Erciyes Üniversitesi Bilgisayar Mühendisliği'ne başla", "2018", "2018"],
+    ["|/", ""],
+    ["*", "0000001", "", "Hello, world", "Merhaba, dünya", "", ""],
+  ];
+  const span = (cls, text) => { const s = document.createElement("span"); s.className = cls; s.textContent = text; return s; };
+  function render() {
+    const T = document.documentElement.lang === "tr";
+    out.replaceChildren();
+    rows.forEach(([g, hash, ref, en, tr, den, dtr]) => {
+      const line = document.createElement("span"); line.className = "gl-row";
+      const graph = span("gl-graph", g.replace(/\\\\/g, "\\").padEnd(4));
+      line.append(graph);
+      const text = span("gl-text", "");
+      if (hash) {
+        text.append(span("gl-hash", hash + " "));
+        if (ref) { text.append(span("gl-ref", `(${ref}) `)); }
+        text.append(span("gl-msg", T ? tr : en));
+        const d = T ? dtr : den; if (d) text.append(span("gl-date", d));
+      }
+      line.append(text);
+      out.append(line);
+    });
+  }
+  render();
+  document.getElementById("lang")?.addEventListener("click", () => setTimeout(render, 0));
+  const tl = document.querySelector(".timeline"), gl = document.getElementById("gitlog");
+  document.querySelectorAll(".view-switch button").forEach((b) => b.addEventListener("click", () => {
+    const git = b.dataset.view === "gitlog";
+    tl.hidden = git; gl.hidden = !git;
+    document.querySelectorAll(".view-switch button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    if (git) [...out.children].forEach((r, i) => { r.style.animationDelay = `${i * 45}ms`; });
+  }));
+})();

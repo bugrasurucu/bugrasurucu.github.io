@@ -25,13 +25,13 @@ jobs:
       - name: Check HTML and links inside the site
         run: |
           npx --yes html-validate@9 index.html
-          for f in styles.css main.js page.js extras.js status.js play.js lab.js robots.txt favicon.svg logo.svg writing.json repos.json Bugrahan_Surucu_cv.pdf og.png images/orbitron-run.png; do
+          for f in styles.css main.js page.js extras.js status.js play.js lab.js dc.js sw.js manifest.webmanifest robots.txt favicon.svg logo.svg writing.json repos.json Bugrahan_Surucu_cv.pdf og.png images/orbitron-run.png; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
       - name: Build and check the blog and project pages
         run: |
           node scripts/blog.mjs _check && node scripts/orbitron.mjs _check && node scripts/extras-pages.mjs _check
-          npx --yes html-validate@9 _check/blog/index.html _check/blog/*/index.html _check/projects/*/index.html _check/status/index.html _check/play/index.html _check/lab/index.html
+          npx --yes html-validate@9 _check/blog/index.html _check/blog/*/index.html _check/projects/*/index.html _check/status/index.html _check/play/index.html _check/lab/index.html _check/datacenter/index.html _check/offline/index.html
 
   deploy:
     needs: check
@@ -55,7 +55,7 @@ jobs:
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html styles.css main.js page.js extras.js status.js play.js lab.js robots.txt favicon.svg logo.svg writing.json repos.json Bugrahan_Surucu_cv.pdf og.png _site/
+          cp index.html styles.css main.js page.js extras.js status.js play.js lab.js dc.js sw.js manifest.webmanifest robots.txt favicon.svg logo.svg writing.json repos.json Bugrahan_Surucu_cv.pdf og.png _site/
           cp -R images fonts _site/
           cp google*.html _site/ 2>/dev/null || true
           node scripts/blog.mjs _site

@@ -1,5 +1,5 @@
 // Builds /status/, /play/ and /lab/ into the folder given as the first argument (default _site).
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { bi, head, foot } from "./site-parts.mjs";
 
@@ -90,4 +90,40 @@ page("lab", head({
     <ol class="lab-log" id="lab-log" aria-live="polite"></ol>
 ` + foot(["/lab.js"]));
 
-console.log("status, play and lab pages written");
+// The block figure from the home page, reused inside the 3D room.
+const home = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const figure = (home.match(/<svg class="avatar"[\s\S]*?<\/svg>/) || [""])[0]
+  .replace(' role="img" aria-labelledby="av-t"', ' aria-hidden="true"')
+  .replace(/<title id="av-t">[\s\S]*?<\/title>/, "");
+
+page("datacenter", head({
+  title: "3D data center · Buğrahan Sürücü",
+  description: "A small data center in 3D with the block figure standing in the aisle. Drag to turn it around.",
+  path: "/datacenter/",
+}) + `  <main id="main" class="page wide">
+    <p class="crumb"><a href="/#play">${bi("Playground", "Oyun alanı")}</a></p>
+    <h1 class="page-h">${bi("3D data center", "3D veri merkezi")}</h1>
+    <p class="page-lede">${bi("Where I spend my days, more or less. Drag to turn the room, or use the buttons.", "Aşağı yukarı günlerimi geçirdiğim yer. Odayı çevirmek için sürükle ya da düğmeleri kullan.")}</p>
+    <div class="dc" id="dc">
+      <div class="dc-world" id="dc-world"></div>
+      <div class="dc-figure" id="dc-figure">${figure}</div>
+    </div>
+    <div class="dc-bar">
+      <button class="btn" type="button" data-turn="-45" aria-label="Turn left">↺</button>
+      <button class="btn" type="button" data-turn="45" aria-label="Turn right">↻</button>
+      <button class="btn" type="button" id="dc-spin" aria-pressed="true">${bi("Auto turn", "Otomatik dön")}</button>
+      <button class="btn" type="button" id="dc-light">${bi("Lights", "Işıklar")}</button>
+    </div>
+` + foot(["/dc.js"]));
+
+page("offline", head({
+  title: "Offline · Buğrahan Sürücü",
+  description: "You are offline.",
+  path: "/offline/",
+}) + `  <main id="main" class="page">
+    <h1 class="page-h">${bi("You're offline", "Çevrimdışısın")}</h1>
+    <p class="page-lede">${bi("This page isn't saved on this device yet. Pages you have opened before still work, and so does the game.", "Bu sayfa henüz bu cihazda kayıtlı değil. Daha önce açtığın sayfalar ve oyun yine de çalışıyor.")}</p>
+    <p class="links"><a class="btn btn-solid" href="/">${bi("Home", "Ana sayfa")}</a> <a class="btn" href="/play/">${bi("Play bug hunt", "Bug avı oyna")}</a></p>
+` + foot());
+
+console.log("status, play, lab, datacenter and offline pages written");
