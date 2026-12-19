@@ -45,7 +45,7 @@ const tr = {
   "case1.r": "otomatik",
   "case1.rl": "temizlik ve yeniden kurulum",
   "case1.t": "Kendini temizleyen artifact deposu",
-  "case1.s": "Build artifact'ları ve test ortamları biri elle temizleyene kadar birikiyordu. Bunu saklama politikalarına ve Jenkins işlerine dönüştürdüm.",
+  "case1.s": "Her build artifact ekliyor, her test ortamı zamanla bozuluyor. İkisini de kurala bağladım: saklama politikaları ve Jenkins işleri.",
   "case2.r": "kök neden",
   "case2.rl": "hızlı yeniden denemeye karşı",
   "case2.t": "Build neden kırmızı, bulmak",
