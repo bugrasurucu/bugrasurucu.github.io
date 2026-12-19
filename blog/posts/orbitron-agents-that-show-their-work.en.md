@@ -81,8 +81,6 @@ The pipeline, the agents and the release watcher run inside the API. The API nev
 - **Let tools decide, let the model explain.** The verdict comes from tool output. The model is optional and adds a review on top.
 - **Error messages should name the real cause.** "Access denied" sent people to reconnect their account when the real problem was a rate limit.
 
-Most of the December work I did pairing with AI coding agents, which fits the project: they were fast, and the same rule applied to them as to Orbitron's own agents. Nothing counted until a test or a real tool said so.
-
 ## What's next
 
 1. Apply to real cloud accounts from the runner, with short-lived OIDC credentials, behind the same approval.

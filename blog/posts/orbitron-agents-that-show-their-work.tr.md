@@ -81,8 +81,6 @@ Pipeline, ajanlar ve yayın gözcüsü API'nin içinde çalışıyor. API Docker
 - **Kararı araçlar versin, model açıklasın.** Sonuç araç çıktısından gelir. Model isteğe bağlı ve üstüne bir değerlendirme ekler.
 - **Hata mesajı gerçek nedeni söylemeli.** "Erişim reddedildi" insanları hesaplarını yeniden bağlamaya yolladı, oysa sorun hız limitiydi.
 
-Aralık'taki işin çoğunu yapay zekâ kodlama ajanlarıyla eşli çalışarak yaptım, bu da projeye uyuyor: hızlıydılar ve onlar için de Orbitron'un kendi ajanlarıyla aynı kural geçerliydi. Bir test ya da gerçek bir araç söyleyene kadar hiçbir şey sayılmadı.
-
 ## Sırada ne var
 
 1. Aynı onayın arkasında, kısa ömürlü OIDC kimlik bilgileriyle runner'dan gerçek bulut hesaplarına apply.
