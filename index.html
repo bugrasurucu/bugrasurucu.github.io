@@ -30,7 +30,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -253,6 +253,29 @@
       </div>
     </section>
 
+    <section class="block" id="cases" aria-labelledby="cases-h">
+      <h2 id="cases-h" data-i18n="cases.h">Case studies</h2>
+      <div>
+        <ul class="cases">
+          <li><a href="work/faster-jenkins-builds/">
+            <span class="case-stat"><b data-i18n="case0.r">up to 25%</b><span data-i18n="case0.rl">faster builds</span></span>
+            <b class="case-t" data-i18n="case0.t">Builds up to 25% faster without new hardware</b>
+            <span class="case-s" data-i18n="case0.s">Jenkins pipelines across many repositories had grown slow. I made them faster by removing work, not by adding machines.</span>
+          </a></li>
+          <li><a href="work/artifact-retention/">
+            <span class="case-stat"><b data-i18n="case1.r">automated</b><span data-i18n="case1.rl">cleanup and rebuilds</span></span>
+            <b class="case-t" data-i18n="case1.t">Artifact storage that cleans up after itself</b>
+            <span class="case-s" data-i18n="case1.s">Build artifacts and test environments piled up until someone cleaned them by hand. I turned that into retention policies and Jenkins jobs.</span>
+          </a></li>
+          <li><a href="work/ci-failures/">
+            <span class="case-stat"><b data-i18n="case2.r">root cause</b><span data-i18n="case2.rl">over quick retries</span></span>
+            <b class="case-t" data-i18n="case2.t">Finding out why the build is red</b>
+            <span class="case-s" data-i18n="case2.s">When a pipeline fails, teams are blocked. My part is to find the real cause, fix it and keep it from coming back.</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+
     <section class="block" id="projects" aria-labelledby="projects-h">
       <h2 id="projects-h" data-i18n="projects.h">Projects</h2>
 
@@ -452,7 +475,7 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=10"></script>
-  <script src="extras.js?v=10"></script>
+  <script src="main.js?v=11"></script>
+  <script src="extras.js?v=11"></script>
 </body>
 </html>

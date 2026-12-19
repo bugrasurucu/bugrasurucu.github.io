@@ -1,6 +1,6 @@
 // Shared header, footer and <head> for pages outside the home page.
 export const SITE = "https://bugrasurucu.github.io";
-export const V = "10";
+export const V = "11";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
