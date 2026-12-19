@@ -36,6 +36,23 @@ const tr = {
   "orb.shot": "Orbitron'da bir çalıştırma. Her sonuç bir aracın gerçekten çalışıp çalışmadığını söyler, apply adımı bir insanın onayını bekler.",
   "orb.link": "GitHub'da kaynak kodu",
   "orb.more": "Mimari ve detaylar",
+  "ask.h": "Bana sor",
+  "ask.lede": "İşimle ilgili sorular burada, tarayıcında CV'mden cevaplanıyor. Yapay zekâ servisi yok, hiçbir şey bir yere gönderilmiyor.",
+  "ask.label": "Sorun",
+  "ask.ph": "Hangi projelerde Kubernetes kullandın?",
+  "ask.send": "Sor",
+  "ask.c1": "Hangi projelerde Kubernetes kullandın?",
+  "ask.c2": "Build'leri nasıl hızlandırdın?",
+  "ask.c3": "İşte yapay zekâyı nasıl kullanıyorsun?",
+  "ask.c4": "Yeni fırsatlara açık mısın?",
+  "play.h": "Oyun alanı",
+  "play.s": "Canlı DevOps paneli",
+  "play.sd": "Bu sitenin kendi deploy'ları, süreleri ve uptime'ı, doğrudan GitHub Actions'tan.",
+  "play.g": "Bug avı",
+  "play.gd": "Sunucu kabinlerinin üstünden zıpla, bug'ları production'a ulaşmadan yakala.",
+  "play.l": "Mimari laboratuvarı",
+  "play.ld": "Sürükle bırakla küçük bir altyapı kur, bağla ve deploy edilişini izle.",
+  "play.hint": "İpucu: her yerde ` (Türkçe klavyede \") tuşuna basınca terminal açılır. Bir de eski hile kodlarından biri burada hâlâ çalışıyor.",
   "repos.h": "GitHub'daki diğer projeler",
   "soc.tag": "Yönetilen güvenlik sağlayıcıları için otonom güvenlik operasyonları.",
   "soc.p1": "Alarmları sınırlı ve açıklanabilir yapay zekâ akıl yürütmesiyle önceliklendiren bir SOC analiz platformu. Birden fazla SIEM'den gelen alarmlar OCSF'ye normalize edilir, FastAPI motoru tarafından incelenir ve TheHive veya Jira'ya aktarılır. Salt okunur MCP sunucuları ajana Wazuh, tehdit istihbaratı ve ClickHouse erişimi verir. GHCR üzerinden kind staging kümesine smoke testlerle, ardından onaylı production'a dağıtılır.",
@@ -117,6 +134,10 @@ function setLang(lang) {
   nodes.forEach((n) => {
     const text = dict[n.dataset.i18n];
     if (text) n.textContent = text;
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach((n) => {
+    n.dataset.phEn ??= n.placeholder;
+    n.placeholder = lang === "tr" ? tr[n.dataset.i18nPh] || n.dataset.phEn : n.dataset.phEn;
   });
   document.documentElement.lang = lang;
   button.textContent = lang === "tr" ? "EN" : "TR";

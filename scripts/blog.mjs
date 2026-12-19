@@ -179,6 +179,9 @@ const today = new Date().toISOString().slice(0, 10);
 const urls = [
   { loc: "/", lastmod: today },
   { loc: "/projects/orbitron/", lastmod: today },
+  { loc: "/status/", lastmod: today },
+  { loc: "/lab/", lastmod: today },
+  { loc: "/play/", lastmod: today },
   { loc: "/blog/", lastmod: posts[0]?.date || today },
   ...posts.map((p) => ({ loc: `/blog/${p.slug}/`, lastmod: p.date })),
 ];

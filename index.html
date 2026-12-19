@@ -28,7 +28,7 @@
   </script>
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -48,6 +48,7 @@
       <a href="blog/">Blog</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
+    <button class="tbtn" type="button" id="term-open" aria-label="Open terminal" title="Terminal ( ` )">&gt;_</button>
     <button class="theme" type="button" id="theme" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
@@ -339,6 +340,39 @@
       </div>
     </section>
 
+    <section class="block" id="ask" aria-labelledby="ask-h">
+      <h2 id="ask-h" data-i18n="ask.h">Ask me</h2>
+      <div>
+        <p class="term-lede" data-i18n="ask.lede">Questions about my work get answers from my CV, right here in your browser. No AI service, nothing is sent anywhere.</p>
+        <div class="ask">
+          <div class="ask-log" id="ask-log" role="log" aria-live="polite"></div>
+          <form class="ask-form" id="ask-form" autocomplete="off">
+            <label class="visually-hidden" for="ask-q" data-i18n="ask.label">Your question</label>
+            <input id="ask-q" type="text" maxlength="200" data-i18n-ph="ask.ph" placeholder="Which projects used Kubernetes?">
+            <button class="btn btn-solid" type="submit" data-i18n="ask.send">Ask</button>
+          </form>
+          <div class="ask-chips" id="ask-chips">
+            <button type="button" data-i18n="ask.c1">Which projects used Kubernetes?</button>
+            <button type="button" data-i18n="ask.c2">How did you make builds faster?</button>
+            <button type="button" data-i18n="ask.c3">How do you use AI at work?</button>
+            <button type="button" data-i18n="ask.c4">Are you open to new roles?</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="play" aria-labelledby="play-h">
+      <h2 id="play-h" data-i18n="play.h">Playground</h2>
+      <div>
+        <ul class="playground">
+          <li><a href="status/"><b data-i18n="play.s">Live DevOps panel</b><span data-i18n="play.sd">This site's own deploys, durations and uptime, straight from GitHub Actions.</span></a></li>
+          <li><a href="play/"><b data-i18n="play.g">Bug hunt</b><span data-i18n="play.gd">Jump across the server racks and catch the bugs before they reach production.</span></a></li>
+          <li><a href="lab/"><b data-i18n="play.l">Architecture lab</b><span data-i18n="play.ld">Drag a small infrastructure together, connect it and watch it deploy.</span></a></li>
+        </ul>
+        <p class="play-hint" data-i18n="play.hint">Tip: press ` anywhere for a terminal. And some old cheat codes still work here.</p>
+      </div>
+    </section>
+
     <section class="block" id="writing" aria-labelledby="writing-h">
       <h2 id="writing-h" data-i18n="writing.h">Writing</h2>
       <div>
@@ -405,6 +439,7 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=8"></script>
+  <script src="main.js?v=9"></script>
+  <script src="extras.js?v=9"></script>
 </body>
 </html>

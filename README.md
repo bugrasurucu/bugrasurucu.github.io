@@ -102,3 +102,15 @@ GitHub, 60 gün hiç commit olmayan public repolarda zamanlanmış workflow'lar�
 ## GitHub projeleri
 
 `scripts/github.mjs` her yayında ve her sabah public repolarını okuyup `repos.json` dosyasını yeniler. Sitede proje kartlarının altında "GitHub'daki diğer projeler" listesi olarak görünür. Fork'lar, arşivlenmiş repolar, bu site, profil reposu ve kart olarak zaten gösterilen projeler listeye girmez. Bir repoyu gizlemek için GitHub'da ona `no-portfolio` konusunu (topic) ekle.
+
+## Oyun alanı
+
+- **Terminal modu:** Her sayfada `` ` `` (Türkçe klavyede `"`) ya da üstteki `>_` düğmesi açar. `help`, `cd blog`, `ask kubernetes` gibi komutlar ve düz sorular çalışır. Kodu `extras.js`.
+- **Bana sor:** Ana sayfadaki soru kutusu, `extras.js` içindeki CV bilgi tabanından cevap verir. Yapay zekâ servisi ya da anahtar yok, hiçbir şey gönderilmez.
+- **Canlı DevOps paneli (`/status/`):** `status.js`, bu deponun herkese açık GitHub Actions çalıştırmalarını okur.
+- **Bug avı (`/play/`):** `play.js`, canvas oyunu. Skorlar tarayıcıda saklanır.
+- **Mimari laboratuvarı (`/lab/`):** `lab.js`, sürükle bırak altyapı ve sahte deploy.
+- **Konami kodu:** ↑ ↑ ↓ ↓ ← → ← → B A retro temayı açar.
+
+Sayfaları `scripts/extras-pages.mjs` üretir.
+

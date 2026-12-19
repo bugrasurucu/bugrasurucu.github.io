@@ -1,6 +1,6 @@
 // Shared header, footer and <head> for pages outside the home page.
 export const SITE = "https://bugrasurucu.github.io";
-export const V = "8";
+export const V = "9";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
@@ -52,6 +52,7 @@ ${extra}</head>
       <a href="/blog/"${active === "blog" ? ' aria-current="page"' : ""}>Blog</a>
       <a href="/#contact">${bi("Contact", "İletişim")}</a>
     </nav>
+    <button class="tbtn" type="button" id="term-open" aria-label="Open terminal" title="Terminal ( \` )">&gt;_</button>
     <button class="theme" type="button" id="theme" aria-label="Switch to dark mode" aria-pressed="false">
       <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.5A8.5 8.5 0 0 1 8.5 4a8.5 8.5 0 1 0 11.5 11.5Z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
@@ -61,13 +62,14 @@ ${extra}</head>
 `;
 }
 
-export function foot() {
+export function foot(scripts = []) {
   return `    <footer class="foot">
       <p>© 2026 Buğrahan Sürücü</p>
       <p><a href="/">${bi("Back to the home page", "Ana sayfaya dön")}</a></p>
     </footer>
   </main>
   <script src="/page.js?v=${V}"></script>
+  <script src="/extras.js?v=${V}"></script>${scripts.map((x) => `\n  <script src="${x}?v=${V}"></script>`).join("")}
 </body>
 </html>
 `;
