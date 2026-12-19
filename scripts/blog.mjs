@@ -183,9 +183,6 @@ const urls = [
   { loc: "/lab/", lastmod: today },
   { loc: "/play/", lastmod: today },
   { loc: "/datacenter/", lastmod: today },
-  { loc: "/work/faster-jenkins-builds/", lastmod: today },
-  { loc: "/work/artifact-retention/", lastmod: today },
-  { loc: "/work/ci-failures/", lastmod: today },
   { loc: "/blog/", lastmod: posts[0]?.date || today },
   ...posts.map((p) => ({ loc: `/blog/${p.slug}/`, lastmod: p.date })),
 ];

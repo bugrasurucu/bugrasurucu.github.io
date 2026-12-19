@@ -30,8 +30,8 @@ jobs:
           done
       - name: Build and check the blog and project pages
         run: |
-          node scripts/blog.mjs _check && node scripts/orbitron.mjs _check && node scripts/extras-pages.mjs _check && node scripts/cases.mjs _check
-          npx --yes html-validate@9 _check/blog/index.html _check/blog/*/index.html _check/projects/*/index.html _check/status/index.html _check/play/index.html _check/lab/index.html _check/datacenter/index.html _check/offline/index.html _check/work/*/index.html
+          node scripts/blog.mjs _check && node scripts/orbitron.mjs _check && node scripts/extras-pages.mjs _check
+          npx --yes html-validate@9 _check/blog/index.html _check/blog/*/index.html _check/projects/*/index.html _check/status/index.html _check/play/index.html _check/lab/index.html _check/datacenter/index.html _check/offline/index.html
 
   deploy:
     needs: check
@@ -61,7 +61,6 @@ jobs:
           node scripts/blog.mjs _site
           node scripts/orbitron.mjs _site
           node scripts/extras-pages.mjs _site
-          node scripts/cases.mjs _site
           [ -f CNAME ] && cp CNAME _site/ || true
       - uses: actions/upload-pages-artifact@v3
       - id: deployment
