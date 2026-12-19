@@ -28,7 +28,7 @@
   </script>
   <link rel="icon" href="favicon.svg?v=4" type="image/svg+xml">
   <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -45,6 +45,7 @@
       <a href="#work" data-i18n="nav.work">Work</a>
       <a href="#projects" data-i18n="nav.projects">Projects</a>
       <a href="#writing" data-i18n="nav.writing">Writing</a>
+      <a href="blog/">Blog</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <button class="theme" type="button" id="theme" aria-label="Switch to dark mode" aria-pressed="false">
@@ -275,6 +276,10 @@
           <p class="stack">Next.js, FastAPI, RabbitMQ, MCP, Kubernetes (Kustomize), Docker Compose, GitHub Actions</p>
           <p class="links"><a href="https://bugrasurucu.github.io/Saas-Soc/" data-i18n="soc.link">Architecture docs and ADRs</a></p>
         </article>
+        <div class="more-repos" id="more-repos" hidden>
+          <h3 data-i18n="repos.h">More on GitHub</h3>
+          <ul class="repo-list" id="repo-list"></ul>
+        </div>
       </div>
     </section>
 
@@ -392,6 +397,7 @@
   <footer class="foot" id="foot">
     <p>© 2026 Buğrahan Sürücü</p>
     <p class="foot-meta" data-i18n="foot.meta">Static HTML and CSS, deployed by GitHub Actions.</p>
+    <p class="foot-badge"><a href="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml"><img src="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml/badge.svg" alt="Uptime check status" width="110" height="20" loading="lazy"></a></p>
   </footer>
 
   <div class="buddy" id="buddy" aria-hidden="true">
@@ -399,6 +405,6 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=7"></script>
+  <script src="main.js?v=8"></script>
 </body>
 </html>

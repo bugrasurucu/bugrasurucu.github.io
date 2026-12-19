@@ -1,0 +1,57 @@
+name: Uptime
+
+# Checks the live site every 30 minutes. If a page stops answering, it opens an
+# issue assigned to the owner, so GitHub sends an email. When the site is back,
+# it comments and closes the issue.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check pages
+        id: check
+        run: |
+          failed=""
+          for path in / /blog/ /projects/orbitron/ /sitemap.xml; do
+            url="https://bugrasurucu.github.io$path"
+            code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 10 --retry-all-errors --max-time 20 "$url" || true)
+            echo "$code $url"
+            [ "$code" = "200" ] || failed="$failed\n- $url answered $code"
+          done
+          {
+            echo "failed<<EOF"
+            printf "%b\n" "$failed"
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Open or close the site-down issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FAILED: ${{ steps.check.outputs.failed }}
+        run: |
+          open=$(gh issue list --label site-down --state open --json number --jq '.[0].number // empty')
+          if [ -n "$(echo "$FAILED" | tr -d '[:space:]')" ]; then
+            if [ -z "$open" ]; then
+              gh label create site-down --color d73a4a --description "The uptime check failed" 2>/dev/null || true
+              gh issue create --title "Site is down" --label site-down --assignee "${{ github.repository_owner }}" \
+                --body "$(printf 'The uptime check failed at %s UTC:\n%s\n\nRun: %s' "$(date -u '+%Y-%m-%d %H:%M')" "$FAILED" "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}")"
+            else
+              echo "Issue #$open is already open"
+            fi
+            exit 1
+          elif [ -n "$open" ]; then
+            gh issue close "$open" --comment "Back up at $(date -u '+%Y-%m-%d %H:%M') UTC."
+          fi

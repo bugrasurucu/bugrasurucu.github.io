@@ -88,7 +88,7 @@ const ld = { "@context": "https://schema.org", "@type": "SoftwareSourceCode", na
 const html = head({
   title: "Orbitron · Buğrahan Sürücü",
   description: "Orbitron reads a Git repository, writes Dockerfile, OpenTofu and GitHub Actions, scans and prices them with real tools, waits for approval, then builds and runs the app.",
-  path, type: "article",
+  path, type: "article", active: "projects",
   extra: `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n`,
 }) + `
   <main id="main" class="page wide">

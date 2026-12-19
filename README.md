@@ -2,6 +2,8 @@
 
 ![Performans](https://img.shields.io/badge/Lighthouse_performans-100-2fa84f) ![Erişilebilirlik](https://img.shields.io/badge/Eri%C5%9Filebilirlik-100-2fa84f) ![En iyi uygulamalar](https://img.shields.io/badge/En_iyi_uygulamalar-100-2fa84f) ![SEO](https://img.shields.io/badge/SEO-100-2fa84f)
 
+[![Uptime](https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml/badge.svg)](https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml)
+
 Puanlar canlı sitede Lighthouse 12 ile ölçüldü (mobil, 19 Aralık 2026).
 
 Kişisel portfolyo sitesi. Statik HTML, CSS ve biraz JavaScript; build adımı yok. Türkçe/İngilizce dil düğmesi var (tarayıcı dili Türkçe ise Türkçe açılır).
@@ -90,3 +92,13 @@ Butonlar `main.js` içindeki `CV` ayarına göre dosya seçer. Şu an iki dilde 
 ## Yazı tipi
 
 Gabarito (SIL Open Font License) `fonts/` içinde, sitenin kendisinden yükleniyor.
+
+## Site izleme
+
+`.github/workflows/uptime.yml` her 30 dakikada bir ana sayfayı, blogu, Orbitron sayfasını ve `sitemap.xml` dosyasını kontrol eder. Biri cevap vermezse sana atanmış bir "Site is down" issue'su açar, GitHub da sana e-posta gönderir. Site geri gelince issue kendiliğinden kapanır. Rozet hem burada hem sitenin altında.
+
+GitHub, 60 gün hiç commit olmayan public repolarda zamanlanmış workflow'ları durdurur ve önceden e-postayla haber verir. O e-postadaki butonla ya da Actions sekmesinden tekrar açman yeterli.
+
+## GitHub projeleri
+
+`scripts/github.mjs` her yayında ve her sabah public repolarını okuyup `repos.json` dosyasını yeniler. Sitede proje kartlarının altında "GitHub'daki diğer projeler" listesi olarak görünür. Fork'lar, arşivlenmiş repolar, bu site, profil reposu ve kart olarak zaten gösterilen projeler listeye girmez. Bir repoyu gizlemek için GitHub'da ona `no-portfolio` konusunu (topic) ekle.

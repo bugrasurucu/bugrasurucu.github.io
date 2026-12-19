@@ -100,7 +100,7 @@ mkdirSync(join(out, "blog"), { recursive: true });
 for (const p of posts) {
   const path = `/blog/${p.slug}/`;
   const ld = { "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description: p.summary, datePublished: p.date, inLanguage: p.lang, url: SITE + path, author: { "@type": "Person", name: "Buğrahan Sürücü", url: SITE + "/" } };
-  const html = head({ title: `${p.title} · Buğrahan Sürücü`, description: p.summary, path, type: "article",
+  const html = head({ title: `${p.title} · Buğrahan Sürücü`, description: p.summary, path, type: "article", active: "blog",
     extra: `  <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>\n` }) + `
   <main id="main" class="page">
     <p class="crumb"><a href="/blog/">Blog</a></p>
@@ -120,7 +120,7 @@ const list = posts.length
   ? `<ul class="post-list">\n${posts.map((p) => `        <li class="post"><a href="/blog/${p.slug}/" lang="${esc(p.lang)}"><span class="post-title">${esc(p.title)}</span><span class="post-sum">${esc(p.summary)}</span></a><time datetime="${p.date}">${p.date}</time></li>`).join("\n")}\n      </ul>`
   : `<p class="empty">${bi("No notes yet.", "Henüz not yok.")}</p>`;
 
-writeFileSync(join(out, "blog", "index.html"), head({ title: "Blog · Buğrahan Sürücü", description: "Short DevOps notes from Buğrahan Sürücü: CI/CD, cloud, containers and AI agents in daily work.", path: "/blog/" }) + `
+writeFileSync(join(out, "blog", "index.html"), head({ title: "Blog · Buğrahan Sürücü", description: "Short DevOps notes from Buğrahan Sürücü: CI/CD, cloud, containers and AI agents in daily work.", path: "/blog/", active: "blog" }) + `
   <main id="main" class="page">
     <h1 class="page-h">Blog</h1>
     <p class="page-lede">${bi("Short notes from my DevOps work. Longer pieces are on <a href=\"https://medium.com/@bugrasurucu\">Medium</a>.", "DevOps işimden kısa notlar. Daha uzun yazılar <a href=\"https://medium.com/@bugrasurucu\">Medium</a>'da.")}</p>

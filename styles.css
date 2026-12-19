@@ -40,7 +40,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+html { scroll-padding-top: 5rem; }
+html.smooth { scroll-behavior: smooth; }
 
 body {
   margin: 0;
@@ -460,18 +461,15 @@ body, .hero, .top, .focus-col, .btn { transition: background-color .3s ease, col
 .stage.running .stage-status { background: color-mix(in srgb, var(--amber) 25%, transparent); color: var(--amber-deep); }
 
 /* ---------- Projects: cards that tilt ---------- */
-.projects { perspective: 1200px; }
 .project.tilt {
   position: relative; max-width: 50rem;
   background: var(--card); border-radius: 22px;
   padding: clamp(1.4rem, 3vw, 2.2rem);
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1), box-shadow .4s ease;
+  transition: translate .35s ease, box-shadow .4s ease;
   box-shadow: 0 1px 0 var(--rule);
 }
 .project.tilt + .project.tilt { margin-top: 1.75rem; padding-top: clamp(1.4rem, 3vw, 2.2rem); border-top: 0; }
-.project.tilt.is-tilting { transition: transform .08s linear, box-shadow .4s ease; box-shadow: 0 30px 50px -30px rgba(26, 20, 16, .45); }
+.project.tilt.is-tilting { translate: 0 -3px; box-shadow: 0 24px 40px -30px rgba(26, 20, 16, .4); }
 .project.tilt::after {
   /* light that follows the pointer */
   content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
@@ -479,7 +477,7 @@ body, .hero, .top, .focus-col, .btn { transition: background-color .3s ease, col
   opacity: 0; transition: opacity .3s ease;
 }
 .project.tilt.is-tilting::after { opacity: 1; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; list-style: none; transform: translateZ(30px); }
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 1rem 0 0; padding: 0; list-style: none; }
 .chips li {
   padding: 0.2rem 0.65rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
   background: var(--sky-2); color: var(--ink);
@@ -683,3 +681,18 @@ html[lang="tr"] .l-en, html[lang="en"] .l-tr { display: none !important; }
 @media (max-width: 640px) { .diagram-scroll svg { min-width: 640px; } }
 /* Text on amber stays dark in both themes, for contrast. */
 .role, .lang:hover, .pipeline li.held, .stage-grid li.hold::before { color: #2a1c14; }
+.top nav a[aria-current="page"] { color: var(--ink); font-weight: 700; }
+
+/* Other repositories from GitHub */
+.more-repos { margin-top: 2.25rem; max-width: 50rem; }
+.more-repos h3 { margin-bottom: 0.75rem; }
+.repo-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0.75rem; }
+.repo { display: grid; gap: 0.3rem; height: 100%; padding: 1rem 1.1rem; border-radius: 18px; background: var(--card); text-decoration: none; transition: translate .25s ease, box-shadow .25s ease; }
+.repo:hover { translate: 0 -2px; box-shadow: 0 16px 30px -24px rgba(26, 20, 16, .45); }
+.repo-name { font-weight: 700; }
+.repo-desc { color: var(--muted); font-size: 0.93rem; line-height: 1.5; }
+.repo-meta { color: var(--muted); font-size: 0.85rem; font-weight: 600; white-space: pre; }
+main li a.repo { background-image: none; }
+.foot-badge { margin: 0; line-height: 0; }
+.foot-badge a { background-image: none !important; }
+.foot-badge img { height: 20px; width: auto; }

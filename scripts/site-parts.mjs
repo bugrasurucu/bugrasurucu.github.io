@@ -1,13 +1,13 @@
 // Shared header, footer and <head> for pages outside the home page.
 export const SITE = "https://bugrasurucu.github.io";
-export const V = "7";
+export const V = "8";
 
 export const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 // Text in both languages: page.js shows the one that matches <html lang>.
 export const bi = (en, tr) => `<span class="l-en">${en}</span><span class="l-tr">${tr}</span>`;
 
-export function head({ title, description, path, type = "website", extra = "" }) {
+export function head({ title, description, path, type = "website", extra = "", active = "" }) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,8 +47,9 @@ ${extra}</head>
     </a>
     <nav aria-label="Site">
       <a href="/#work">${bi("Work", "Deneyim")}</a>
-      <a href="/#projects">${bi("Projects", "Projeler")}</a>
-      <a href="/blog/">Blog</a>
+      <a href="/#projects"${active === "projects" ? ' aria-current="page"' : ""}>${bi("Projects", "Projeler")}</a>
+      <a href="/#writing">${bi("Writing", "Yazılar")}</a>
+      <a href="/blog/"${active === "blog" ? ' aria-current="page"' : ""}>Blog</a>
       <a href="/#contact">${bi("Contact", "İletişim")}</a>
     </nav>
     <button class="theme" type="button" id="theme" aria-label="Switch to dark mode" aria-pressed="false">

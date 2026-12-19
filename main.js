@@ -36,6 +36,7 @@ const tr = {
   "orb.shot": "Orbitron'da bir çalıştırma. Her sonuç bir aracın gerçekten çalışıp çalışmadığını söyler, apply adımı bir insanın onayını bekler.",
   "orb.link": "GitHub'da kaynak kodu",
   "orb.more": "Mimari ve detaylar",
+  "repos.h": "GitHub'daki diğer projeler",
   "soc.tag": "Yönetilen güvenlik sağlayıcıları için otonom güvenlik operasyonları.",
   "soc.p1": "Alarmları sınırlı ve açıklanabilir yapay zekâ akıl yürütmesiyle önceliklendiren bir SOC analiz platformu. Birden fazla SIEM'den gelen alarmlar OCSF'ye normalize edilir, FastAPI motoru tarafından incelenir ve TheHive veya Jira'ya aktarılır. Salt okunur MCP sunucuları ajana Wazuh, tehdit istihbaratı ve ClickHouse erişimi verir. GHCR üzerinden kind staging kümesine smoke testlerle, ardından onaylı production'a dağıtılır.",
   "soc.link": "Mimari dokümanları ve ADR'ler",
@@ -338,7 +339,7 @@ const isTR = () => document.documentElement.lang === "tr";
   stages.forEach((s) => io.observe(s));
 })();
 
-// Project cards: tilt toward the pointer, technology chips appear.
+// Project cards: a soft light follows the pointer; technology chips under each card.
 (() => {
   document.querySelectorAll(".project.tilt").forEach((card) => {
     const stack = card.querySelector(".stack");
@@ -357,15 +358,12 @@ const isTR = () => document.documentElement.lang === "tr";
       if (reduceMotion.matches || !fine.matches) return;
       const r = card.getBoundingClientRect();
       const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
-      card.style.setProperty("--rx", `${(0.5 - y) * 6}deg`);
       card.style.setProperty("--mx", `${x * 100}%`);
       card.style.setProperty("--my", `${y * 100}%`);
       card.classList.add("is-tilting");
     });
     card.addEventListener("pointerleave", () => {
       card.classList.remove("is-tilting");
-      card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg");
     });
   });
 })();
@@ -554,3 +552,41 @@ document.addEventListener("click", (e) => {
     } finally { send.disabled = false; }
   });
 })();
+
+// Arriving from another page with #section: jump there once the layout has settled
+// (fonts, images, Medium list), then turn on smooth scrolling for in-page links.
+(() => {
+  const go = () => {
+    const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (el) el.scrollIntoView({ block: "start" });
+  };
+  if (location.hash) { go(); document.fonts?.ready.then(go); }
+  addEventListener("load", () => {
+    if (location.hash) go();
+    requestAnimationFrame(() => document.documentElement.classList.add("smooth"));
+  });
+})();
+
+// Other public repositories, from repos.json (refreshed from the GitHub API on every deploy and every morning).
+fetch("repos.json", { cache: "no-cache" })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((data) => {
+    const repos = (data && data.repos || []).filter((r) => /^https:\/\/github\.com\//.test(r.url));
+    if (!repos.length) return;
+    const list = document.getElementById("repo-list");
+    list.replaceChildren(...repos.map((r) => {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = r.url; a.className = "repo";
+      const name = document.createElement("span"); name.className = "repo-name"; name.textContent = r.name;
+      a.append(name);
+      if (r.description) { const p = document.createElement("span"); p.className = "repo-desc"; p.textContent = r.description; a.append(p); }
+      const meta = document.createElement("span"); meta.className = "repo-meta";
+      meta.textContent = [r.language, r.stars ? `★ ${r.stars}` : ""].filter(Boolean).join("   ");
+      if (meta.textContent) a.append(meta);
+      li.append(a);
+      return li;
+    }));
+    document.getElementById("more-repos").hidden = false;
+  })
+  .catch(() => {});

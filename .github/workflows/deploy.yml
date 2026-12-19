@@ -25,7 +25,7 @@ jobs:
       - name: Check HTML and links inside the site
         run: |
           npx --yes html-validate@9 index.html
-          for f in styles.css main.js page.js robots.txt favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf og.png images/orbitron-run.png; do
+          for f in styles.css main.js page.js robots.txt favicon.svg logo.svg writing.json repos.json Bugrahan_Surucu_cv.pdf og.png images/orbitron-run.png; do
             test -f "$f" || { echo "missing $f"; exit 1; }
           done
       - name: Build and check the blog and project pages
@@ -45,13 +45,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Refresh the list of GitHub projects
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/github.mjs || echo "GitHub not reached, using committed repos.json"
       - name: Refresh Medium posts
         # Keeps the committed writing.json if Medium can't be reached.
         run: node scripts/medium.mjs || echo "Medium feed not refreshed, using committed writing.json"
       - name: Collect site files
         run: |
           mkdir _site
-          cp index.html styles.css main.js page.js robots.txt favicon.svg logo.svg writing.json Bugrahan_Surucu_cv.pdf og.png _site/
+          cp index.html styles.css main.js page.js robots.txt favicon.svg logo.svg writing.json repos.json Bugrahan_Surucu_cv.pdf og.png _site/
           cp -R images fonts _site/
           cp google*.html _site/ 2>/dev/null || true
           node scripts/blog.mjs _site
