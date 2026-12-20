@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bugrasurucu.github.io/sitemap.xml
+Sitemap: https://bugrasurucu.is-a.dev/sitemap.xml

@@ -1,116 +1,92 @@
-# bugrasurucu.github.io
+<p align="center">
+  <a href="https://bugrasurucu.is-a.dev"><img src="logo.svg" width="96" height="96" alt="Buğrahan Sürücü as a toy figure in a suit"></a>
+</p>
 
-![Performans](https://img.shields.io/badge/Lighthouse_performans-100-2fa84f) ![Erişilebilirlik](https://img.shields.io/badge/Eri%C5%9Filebilirlik-100-2fa84f) ![En iyi uygulamalar](https://img.shields.io/badge/En_iyi_uygulamalar-100-2fa84f) ![SEO](https://img.shields.io/badge/SEO-100-2fa84f)
+<h1 align="center">bugrasurucu.is-a.dev</h1>
 
-[![Uptime](https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml/badge.svg)](https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml)
+<p align="center">
+  The personal site of Buğrahan Sürücü, DevOps Engineer. Plain HTML, CSS and a little JavaScript, checked and deployed by GitHub Actions.
+</p>
 
-Puanlar canlı sitede Lighthouse 12 ile ölçüldü (mobil, 19 Aralık 2026).
+<p align="center">
+  <a href="https://bugrasurucu.is-a.dev"><b>Open the site</b></a>
+</p>
 
-Kişisel portfolyo sitesi. Statik HTML, CSS ve biraz JavaScript; build adımı yok. Türkçe/İngilizce dil düğmesi var (tarayıcı dili Türkçe ise Türkçe açılır).
+<p align="center">
+  <a href="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/deploy.yml"><img src="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
+  <a href="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml"><img src="https://github.com/bugrasurucu/bugrasurucu.github.io/actions/workflows/uptime.yml/badge.svg" alt="Uptime"></a>
+  <img src="https://img.shields.io/badge/Lighthouse-100%20%2F%20100%20%2F%20100%20%2F%20100-2fa84f" alt="Lighthouse 100 for performance, accessibility, best practices and SEO">
+</p>
 
-## Yerelde açmak
+## What is on it
 
-```bash
-python3 -m http.server 8765
+- **Home page:** work history (as a timeline or as a `git log`), projects, skills, writing and a contact form. English and Turkish, picked from the browser language with a toggle.
+- **Blog** at `/blog/`, with posts in both languages and an RSS feed.
+- **Project pages**, such as `/projects/orbitron/`.
+- **A playground:** a terminal (press `` ` ``), an "Ask me" box that answers from the CV in the browser, a live DevOps panel built from this repo's Actions runs (`/status/`), a small game (`/play/`), an architecture lab (`/lab/`) and a 3D server room (`/datacenter/`).
+- **Works offline** as an installable app (service worker and web manifest).
+
+There is no framework and no package to install. The pages that are generated come from small Node scripts with no dependencies.
+
+## How it is built and shipped
+
+```mermaid
+flowchart LR
+  push([push to main]) --> build[Node scripts<br/>blog, project pages, sitemap, RSS]
+  daily([every morning]) --> build
+  build --> check[html-validate]
+  check --> pages[GitHub Pages]
+  pages --> domain[bugrasurucu.is-a.dev]
+  cron([every 30 min]) --> uptime[uptime check] -->|down| issue[opens an issue]
 ```
 
-Sonra http://localhost:8765 adresini aç. Blog ve Orbitron sayfaları yayında üretilir; yerelde görmek için:
+| File | Job |
+| --- | --- |
+| `.github/workflows/deploy.yml` | Builds, validates and publishes on every push and every morning |
+| `.github/workflows/uptime.yml` | Checks the main pages every 30 minutes and opens an issue if one is down |
+| `scripts/blog.mjs` | Blog pages, RSS and `sitemap.xml` from `blog/posts/*.md` |
+| `scripts/orbitron.mjs` | The Orbitron project page |
+| `scripts/extras-pages.mjs` | Status, play, lab, data center and offline pages |
+| `scripts/github.mjs` | Refreshes `repos.json`, the "more on GitHub" list |
+| `scripts/medium.mjs` | Refreshes `writing.json` from the Medium feed |
+| `scripts/site-parts.mjs` | Shared header, footer and the cache version |
+
+## Run it locally
 
 ```bash
-node scripts/blog.mjs _site && node scripts/orbitron.mjs _site
-cp -R index.html styles.css main.js page.js favicon.svg logo.svg writing.json og.png robots.txt images fonts _site/
+mkdir -p _site
+cp -R index.html styles.css main.js page.js extras.js status.js play.js lab.js dc.js sw.js manifest.webmanifest \
+  favicon.svg logo.svg writing.json repos.json og.png robots.txt Bugrahan_Surucu_cv.pdf images fonts _site/
+node scripts/blog.mjs _site && node scripts/orbitron.mjs _site && node scripts/extras-pages.mjs _site
 python3 -m http.server 8765 -d _site
 ```
 
-## Ücretsiz yayın: GitHub Pages
+Then open http://localhost:8765.
 
-1. GitHub'da **`bugrasurucu.github.io`** adında public bir repo oluştur. Bu isim sitenin `https://bugrasurucu.github.io` adresinde açılmasını sağlar.
-2. Bu klasörü o repoya push et:
-   ```bash
-   git remote add origin https://github.com/bugrasurucu/bugrasurucu.github.io.git
-   git push -u origin main
-   ```
-3. Repoda **Settings → Pages → Build and deployment → Source** alanını **GitHub Actions** yap.
-4. `main`'e her push'ta `.github/workflows/deploy.yml` HTML'i doğrular ve siteyi yayınlar.
+## Writing a post
 
-## Ücretsiz alan adı: is-a.dev
-
-`bugrasurucu.github.io` zaten ücretsiz ve HTTPS'li. Daha kısa bir adres istersen **`bugrasurucu.is-a.dev`** ücretsiz alınabilir:
-
-1. https://github.com/is-a-dev/register reposunu fork'la.
-2. `domains/bugrasurucu.json` dosyasını bu klasördeki `is-a-dev/bugrasurucu.json` içeriğiyle ekle ve pull request aç.
-3. PR birleşince bu repoya `CNAME` dosyası ekle (içinde tek satır: `bugrasurucu.is-a.dev`) ve **Settings → Pages → Custom domain** alanına aynı adresi yaz, **Enforce HTTPS** kutusunu işaretle.
-
-Kurallar değişebiliyor; PR açmadan önce https://docs.is-a.dev adresine bak.
-
-İleride kendi alan adını almak istersen (ör. `bugrasurucu.dev`, yıllık ücretli), aynı `CNAME` adımı yeterli.
-
-## Avatar
-
-Sayfadaki avatar `index.html` içinde çizilmiş, takım elbiseli küçük bir oyuncak figür. Nefes alır, göz kırpar, birkaç saniyede bir el sallar; üzerine gelince ya da dokununca zıplayıp "Merhaba!" der. "Hareketi azalt" açıksa hiçbiri oynamaz. `logo.svg` ve `favicon.svg` aynı figürün başı.
-
-## Medium yazıları
-
-"Yazılar" bölümü `writing.json` dosyasından gelir. Yayın workflow'u her gün 06:00 UTC'de ve her push'ta `scripts/medium.mjs` ile https://medium.com/feed/@bugrasurucu adresini okuyup bu dosyayı yeniler. Medium'a ulaşılamazsa repodaki `writing.json` kullanılır, sayfadaki HTML'de de en son yazı yedek olarak durur.
-
-## İkonlar
-
-Yetenekler ızgarasındaki logolar [Simple Icons](https://simpleicons.org) setinden (CC0), `images/icons/` içinde. Markalar sahiplerine aittir. AWS ve OpenAI logoları Simple Icons'ta artık yok, bu yüzden AWS yazıyla gösteriliyor.
-
-## Blog
-
-Yazılar `blog/posts/` içinde Markdown dosyaları. Yeni yazı için bir `.md` dosyası ekle ve push'la:
+Add a Markdown file to `blog/posts/` and push.
 
 ```markdown
 ---
-title: Yazının başlığı
+title: Title of the post
 date: 2026-12-19
-summary: Listede ve arama sonuçlarında görünen tek cümle.
-lang: tr
+summary: One sentence shown in the list and in search results.
+lang: en
 ---
-Metin burada. ## başlık, listeler, `kod`, ```kod blokları```, tablolar ve [linkler](https://...) çalışır.
+Text goes here. Headings, lists, code, tables and links work.
 ```
 
-Dosya adı adres olur (`docker-notlari.md` → `/blog/docker-notlari/`). Bir yazının iki dili varsa `docker-notlari.en.md` ve `docker-notlari.tr.md` olarak yaz: ikisi aynı adreste durur ve sitedeki TR/EN düğmesi hangisinin görüneceğini seçer. Tek dilli yazılarda `lang:` başlığı dili söyler. Görsel eklemek için kendi satırında `![açıklama](/images/dosya.png =800x400 "alt yazı")` kullan. Adı `_` ile başlayan dosyalar taslaktır, yayınlanmaz. `scripts/blog.mjs` blog sayfalarını, RSS akışını (`/blog/feed.xml`) ve `sitemap.xml` dosyasını üretir; dışarıdan paket indirmez.
+The file name becomes the address: `docker-notes.md` is served at `/blog/docker-notes/`. For a post in both languages, write `docker-notes.en.md` and `docker-notes.tr.md`; both live at one address and the language toggle picks one. Files that start with `_` are drafts and are not published. An image goes on its own line as `![alt](/images/file.png =800x400 "caption")`.
 
-## Proje sayfası
+## Maintenance notes
 
-`/projects/orbitron/` sayfası `scripts/orbitron.mjs` içinden üretilir. Metinler İngilizce ve Türkçe yan yana durur, dil düğmesine göre biri gösterilir.
+- **Cache version.** After changing CSS or JS, raise `V` in `scripts/site-parts.mjs`, the `?v=` numbers in `index.html` and the cache name in `sw.js` together.
+- **CV per language.** The download buttons read the `CV` setting in `main.js`. A Turkish PDF only needs its file name there and in the deploy workflow's file lists.
+- **Hiding a repo** from the "more on GitHub" list: give it the `no-portfolio` topic.
+- **Scheduled workflows** stop after 60 days without a commit. GitHub sends an email first, and one click turns them back on.
+- **Domain.** `bugrasurucu.is-a.dev` is a free subdomain from [is-a.dev](https://is-a.dev). Its record is in `is-a-dev/bugrasurucu.json`, and `CNAME` tells GitHub Pages to use it.
 
-## Google'da görünmek
+## Credits
 
-`robots.txt`, `sitemap.xml`, canonical linkler ve schema.org verisi (kişi, blog yazısı, proje) hazır. Search Console'a eklemek için:
-
-1. https://search.google.com/search-console adresinde **URL öneki** olarak `https://bugrasurucu.github.io/` ekle.
-2. Doğrulama için **HTML dosyası** yöntemini seç, indirdiğin `googleXXXX.html` dosyasını bu reponun köküne koy ve push'la (workflow `google*.html` dosyalarını yayına kopyalar). Sonra **Doğrula**'ya bas.
-3. **Site haritaları** bölümüne `sitemap.xml` yaz ve gönder.
-
-## Dile göre CV
-
-Butonlar `main.js` içindeki `CV` ayarına göre dosya seçer. Şu an iki dilde de İngilizce CV iner. Türkçe PDF'i repoya ekleyince (ör. `Bugrahan_Surucu_cv_tr.pdf`) `tr: null` yerine dosya adını yaz ve deploy workflow'undaki dosya listelerine ekle.
-
-## Yazı tipi
-
-Gabarito (SIL Open Font License) `fonts/` içinde, sitenin kendisinden yükleniyor.
-
-## Site izleme
-
-`.github/workflows/uptime.yml` her 30 dakikada bir ana sayfayı, blogu, Orbitron sayfasını ve `sitemap.xml` dosyasını kontrol eder. Biri cevap vermezse sana atanmış bir "Site is down" issue'su açar, GitHub da sana e-posta gönderir. Site geri gelince issue kendiliğinden kapanır. Rozet hem burada hem sitenin altında.
-
-GitHub, 60 gün hiç commit olmayan public repolarda zamanlanmış workflow'ları durdurur ve önceden e-postayla haber verir. O e-postadaki butonla ya da Actions sekmesinden tekrar açman yeterli.
-
-## GitHub projeleri
-
-`scripts/github.mjs` her yayında ve her sabah public repolarını okuyup `repos.json` dosyasını yeniler. Sitede proje kartlarının altında "GitHub'daki diğer projeler" listesi olarak görünür. Fork'lar, arşivlenmiş repolar, bu site, profil reposu ve kart olarak zaten gösterilen projeler listeye girmez. Bir repoyu gizlemek için GitHub'da ona `no-portfolio` konusunu (topic) ekle.
-
-## Oyun alanı
-
-- **Terminal modu:** Her sayfada `` ` `` (Türkçe klavyede `"`) ya da üstteki `>_` düğmesi açar. `help`, `cd blog`, `ask kubernetes` gibi komutlar ve düz sorular çalışır. Kodu `extras.js`.
-- **Bana sor:** Ana sayfadaki soru kutusu, `extras.js` içindeki CV bilgi tabanından cevap verir. Yapay zekâ servisi ya da anahtar yok, hiçbir şey gönderilmez.
-- **Canlı DevOps paneli (`/status/`):** `status.js`, bu deponun herkese açık GitHub Actions çalıştırmalarını okur.
-- **Bug avı (`/play/`):** `play.js`, canvas oyunu. Skorlar tarayıcıda saklanır.
-- **Mimari laboratuvarı (`/lab/`):** `lab.js`, sürükle bırak altyapı ve sahte deploy.
-- **Konami kodu:** ↑ ↑ ↓ ↓ ← → ← → B A retro temayı açar.
-
-Sayfaları `scripts/extras-pages.mjs` üretir.
-
+The typeface is Gabarito (SIL Open Font License). Skill logos come from [Simple Icons](https://simpleicons.org) (CC0); the brands belong to their owners.

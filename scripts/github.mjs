@@ -5,7 +5,7 @@
 import { writeFileSync } from "node:fs";
 
 const USER = "bugrasurucu";
-const SKIP = new Set([`${USER}.github.io`, USER, "autonomous-devops-platform"]);
+const SKIP = new Set([`${USER}.github.io`, USER, "autonomous-devops-platform", "homelab"]);
 
 const headers = { Accept: "application/vnd.github+json", "User-Agent": "portfolio-build" };
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;

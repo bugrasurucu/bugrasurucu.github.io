@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Buğrahan Sürücü, DevOps Engineer</title>
   <meta name="description" content="Buğrahan Sürücü, DevOps Engineer. Linux, CI/CD automation, cloud infrastructure, containers, and AI agents and tools in everyday DevOps work.">
-  <link rel="canonical" href="https://bugrasurucu.github.io/">
+  <link rel="canonical" href="https://bugrasurucu.is-a.dev/">
   <link rel="alternate" type="application/rss+xml" title="Buğrahan Sürücü, blog" href="/blog/feed.xml">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Buğrahan Sürücü", "jobTitle": "DevOps Engineer", "url": "https://bugrasurucu.github.io/", "image": "https://bugrasurucu.github.io/og.png", "worksFor": {"@type": "Organization", "name": "Orion Innovation"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Erciyes Üniversitesi"}, "knowsAbout": ["DevOps", "CI/CD", "Jenkins", "GitHub Actions", "Kubernetes", "Docker", "Terraform", "OpenTofu", "AWS", "Linux", "AI agents"], "sameAs": ["https://github.com/bugrasurucu", "https://www.linkedin.com/in/bugrahansurucu", "https://medium.com/@bugrasurucu"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Buğrahan Sürücü", "jobTitle": "DevOps Engineer", "url": "https://bugrasurucu.is-a.dev/", "image": "https://bugrasurucu.is-a.dev/og.png", "worksFor": {"@type": "Organization", "name": "Orion Innovation"}, "alumniOf": {"@type": "CollegeOrUniversity", "name": "Erciyes Üniversitesi"}, "knowsAbout": ["DevOps", "CI/CD", "Jenkins", "GitHub Actions", "Kubernetes", "Docker", "Terraform", "OpenTofu", "AWS", "Linux", "AI agents"], "sameAs": ["https://github.com/bugrasurucu", "https://www.linkedin.com/in/bugrahansurucu", "https://medium.com/@bugrasurucu"]}</script>
   <meta name="theme-color" content="#cfe3f3">
   <meta property="og:title" content="Buğrahan Sürücü, DevOps Engineer">
   <meta property="og:description" content="DevOps engineer working on CI/CD, cloud infrastructure and containers, with AI agents and tools as part of the job.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://bugrasurucu.github.io/">
-  <meta property="og:image" content="https://bugrasurucu.github.io/og.png">
+  <meta property="og:url" content="https://bugrasurucu.is-a.dev/">
+  <meta property="og:image" content="https://bugrasurucu.is-a.dev/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Buğrahan Sürücü, DevOps Engineer, drawn as a toy figure in a suit">
@@ -30,7 +30,7 @@
   <link rel="manifest" href="/manifest.webmanifest">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
   <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
   <!-- Visitor counts: GoatCounter, no cookies, no personal data. -->
   <script data-goatcounter="https://bugrasurucu.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
@@ -294,7 +294,18 @@
           <p class="tagline" data-i18n="soc.tag">Autonomous security operations for managed security providers.</p>
           <p data-i18n="soc.p1">A SOC analysis platform that triages alerts with bounded, explainable AI reasoning. Alerts from several SIEMs are normalized to OCSF, investigated by a FastAPI engine and passed to TheHive or Jira. Read-only MCP servers give the agent Wazuh, threat intelligence and ClickHouse. It ships through GHCR to a kind staging cluster with smoke tests, then to a gated production deploy.</p>
           <p class="stack">Next.js, FastAPI, RabbitMQ, MCP, Kubernetes (Kustomize), Docker Compose, GitHub Actions</p>
-          <p class="links"><a href="https://bugrasurucu.github.io/Saas-Soc/" data-i18n="soc.link">Architecture docs and ADRs</a></p>
+          <p class="links"><a href="https://bugrasurucu.is-a.dev/Saas-Soc/" data-i18n="soc.link">Architecture docs and ADRs</a></p>
+        </article>
+
+        <article class="project tilt">
+          <h3>Homelab <span class="wip" data-i18n="hl.wip">In progress</span></h3>
+          <p class="tagline" data-i18n="hl.tag">A Kubernetes lab where Git is the only way in.</p>
+          <p data-i18n="hl.p1">One script creates a k3d cluster and installs Argo CD. After that a single "app of apps" root watches the apps folder and deploys everything else, with prune and self-heal on, so a change made by hand is put back to what Git says. kube-prometheus-stack collects metrics, and a sample podinfo service exposes them through a ServiceMonitor. The next step moves the same repo to k3s on an Oracle Cloud Always Free VM, with Grafana reached through a Cloudflare Tunnel.</p>
+          <ol class="flow">
+            <li>git push</li><li>Argo CD</li><li>k3d / k3s</li><li>Prometheus</li><li>Grafana</li>
+          </ol>
+          <p class="stack">k3d, k3s, Argo CD, Helm, kube-prometheus-stack, Prometheus, Grafana, Oracle Cloud</p>
+          <p class="links"><a href="https://github.com/bugrasurucu/homelab" data-i18n="hl.link">Code and roadmap on GitHub</a></p>
         </article>
         <div class="more-repos" id="more-repos" hidden>
           <h3 data-i18n="repos.h">More on GitHub</h3>
@@ -432,9 +443,9 @@
         </ul>
         <form class="msg-form" id="msg-form" action="https://formsubmit.co/bugrasurucu.dev@gmail.com" method="POST">
           <h3 class="msg-h" data-i18n="form.h">Or send a message from here</h3>
-          <input type="hidden" name="_subject" value="New message from bugrasurucu.github.io">
+          <input type="hidden" name="_subject" value="New message from bugrasurucu.is-a.dev">
           <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_next" value="https://bugrasurucu.github.io/#contact">
+          <input type="hidden" name="_next" value="https://bugrasurucu.is-a.dev/#contact">
           <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="msg-row">
             <label><span data-i18n="form.name">Name</span><input type="text" name="name" required maxlength="100" autocomplete="name"></label>
@@ -476,7 +487,7 @@
   </div>
   <div class="cursor-dot" aria-hidden="true"></div>
   <div class="cursor-ring" aria-hidden="true"></div>
-  <script src="main.js?v=12"></script>
-  <script src="extras.js?v=12"></script>
+  <script src="main.js?v=13"></script>
+  <script src="extras.js?v=13"></script>
 </body>
 </html>

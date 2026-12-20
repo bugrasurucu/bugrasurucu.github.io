@@ -1,7 +1,7 @@
 // Offline support. Pages: network first, then the cached copy, then /offline/.
 // Everything else from this site: cached copy first, refreshed in the background.
-const CACHE = "site-v12";
-const CORE = ["/", "/offline/", "/blog/", "/play/", "/styles.css?v=12", "/main.js?v=12", "/page.js?v=12", "/extras.js?v=12", "/play.js?v=12",
+const CACHE = "site-v13";
+const CORE = ["/", "/offline/", "/blog/", "/play/", "/styles.css?v=13", "/main.js?v=13", "/page.js?v=13", "/extras.js?v=13", "/play.js?v=13",
   "/fonts/gabarito-latin.woff2", "/logo.svg?v=4", "/favicon.svg?v=4", "/images/icon-192.png"];
 
 self.addEventListener("install", (e) => {

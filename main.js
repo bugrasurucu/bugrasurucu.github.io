@@ -67,6 +67,10 @@ const tr = {
   "soc.tag": "Yönetilen güvenlik sağlayıcıları için otonom güvenlik operasyonları.",
   "soc.p1": "Alarmları sınırlı ve açıklanabilir yapay zekâ akıl yürütmesiyle önceliklendiren bir SOC analiz platformu. Birden fazla SIEM'den gelen alarmlar OCSF'ye normalize edilir, FastAPI motoru tarafından incelenir ve TheHive veya Jira'ya aktarılır. Salt okunur MCP sunucuları ajana Wazuh, tehdit istihbaratı ve ClickHouse erişimi verir. GHCR üzerinden kind staging kümesine smoke testlerle, ardından onaylı production'a dağıtılır.",
   "soc.link": "Mimari dokümanları ve ADR'ler",
+  "hl.wip": "Devam ediyor",
+  "hl.tag": "Kümeye tek giriş yolunun Git olduğu bir Kubernetes laboratuvarı.",
+  "hl.p1": "Tek bir script k3d kümesini kurar ve Argo CD'yi yükler. Sonrasında tek bir \"app of apps\" kökü apps klasörünü izler ve geri kalan her şeyi dağıtır. Prune ve self-heal açık olduğu için elle yapılan bir değişiklik Git'teki hâline geri döner. kube-prometheus-stack metrikleri toplar, örnek podinfo servisi de metriklerini bir ServiceMonitor ile verir. Sıradaki adım aynı repoyu Oracle Cloud Always Free bir VM'de k3s'e taşımak; Grafana'ya Cloudflare Tunnel üzerinden erişilecek.",
+  "hl.link": "Kod ve yol haritası GitHub'da",
   "skills.h": "Yetenekler",
   "hero.bubble": "Merhaba!",
   "term.h": "Terminal",
@@ -275,7 +279,7 @@ const term = (() => {
     "ls projects": () => {
       line("orbitron/   saas-soc/", "dim");
       link("orbitron  → github.com/bugrasurucu/autonomous-devops-platform", "https://github.com/bugrasurucu/autonomous-devops-platform");
-      link("saas-soc  → bugrasurucu.github.io/Saas-Soc", "https://bugrasurucu.github.io/Saas-Soc/");
+      link("saas-soc  → bugrasurucu.is-a.dev/Saas-Soc", "https://bugrasurucu.is-a.dev/Saas-Soc/");
     },
     "cat experience.txt": () => line(T()
       ? "2025–     DevOps Mühendisi, Orion Innovation\n2024–25   DevOps Mühendisi Stajyer, Orion Innovation\n2024      Sistem Mühendisi Stajyer, Kocasinan Belediyesi\n2018–24   Bilgisayar Mühendisliği, Erciyes Üniversitesi"

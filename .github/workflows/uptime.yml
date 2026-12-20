@@ -25,7 +25,7 @@ jobs:
         run: |
           failed=""
           for path in / /blog/ /projects/orbitron/ /sitemap.xml; do
-            url="https://bugrasurucu.github.io$path"
+            url="https://bugrasurucu.is-a.dev$path"
             code=$(curl -s -o /dev/null -w '%{http_code}' --retry 3 --retry-delay 10 --retry-all-errors --max-time 20 "$url" || true)
             echo "$code $url"
             [ "$code" = "200" ] || failed="$failed\n- $url answered $code"

@@ -974,3 +974,11 @@ html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; 
 .page > .foot { margin: 3rem 0 0; }
 @media (pointer: coarse) { .play-hint { display: none; } }
 @media (max-width: 860px) { .avatar-wrap { width: min(12.5rem, 54vw); } }
+
+/* Homelab card */
+.wip { display: inline-block; vertical-align: middle; margin-left: 0.4rem; padding: 0.15rem 0.6rem; border-radius: 999px; background: color-mix(in srgb, var(--amber) 30%, transparent); color: var(--ink); font-size: 0.75rem; font-weight: 700; letter-spacing: 0; }
+.flow { list-style: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.4rem; margin: 1.1rem 0 0; padding: 0; }
+.flow li { position: relative; padding: 0.3rem 0.75rem; border-radius: 999px; background: var(--sky); font-weight: 600; font-size: 0.88rem; }
+.flow li + li::before { content: ""; position: absolute; left: -0.95rem; top: 50%; width: 0.4rem; height: 0.4rem; border-top: 2px solid var(--muted); border-right: 2px solid var(--muted); transform: translateY(-50%) rotate(45deg); }
+.flow li { background: transparent; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 35%, transparent); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; font-weight: 500; }
+.flow li:first-child { background: var(--ink); color: var(--paper); box-shadow: none; }
