@@ -298,12 +298,12 @@
 
         <article class="project tilt">
           <h3>Homelab <span class="wip" data-i18n="hl.wip">In progress</span></h3>
-          <p class="tagline" data-i18n="hl.tag">A Kubernetes lab where Git is the only way in.</p>
-          <p data-i18n="hl.p1">One script creates a k3d cluster and installs Argo CD. After that a single "app of apps" root watches the apps folder and deploys everything else, with prune and self-heal on, so a change made by hand is put back to what Git says. kube-prometheus-stack collects metrics, and a sample podinfo service exposes them through a ServiceMonitor. The next step moves the same repo to k3s on an Oracle Cloud Always Free VM, with Grafana reached through a Cloudflare Tunnel.</p>
+          <p class="tagline" data-i18n="hl.tag">A GitOps Kubernetes cluster on Oracle Cloud Always Free.</p>
+          <p data-i18n="hl.p1">A k3s cluster on a single Oracle Cloud Always Free VM, run entirely from Git. Argo CD watches the repo through one "app of apps" root and deploys everything else, with prune and self-heal on, so a change made by hand is put back to what Git says. kube-prometheus-stack collects metrics, a sample podinfo service exposes them through a ServiceMonitor, and Grafana will be reached through a Cloudflare Tunnel instead of an open port. The same apps run on k3d for local testing.</p>
           <ol class="flow">
-            <li>git push</li><li>Argo CD</li><li>k3d / k3s</li><li>Prometheus</li><li>Grafana</li>
+            <li>git push</li><li>Argo CD</li><li>k3s on Oracle Cloud</li><li>Prometheus</li><li>Grafana</li>
           </ol>
-          <p class="stack">k3d, k3s, Argo CD, Helm, kube-prometheus-stack, Prometheus, Grafana, Oracle Cloud</p>
+          <p class="stack">Oracle Cloud, k3s, Argo CD, Helm, kube-prometheus-stack, Prometheus, Grafana, Cloudflare Tunnel, k3d</p>
           <p class="links"><a href="https://github.com/bugrasurucu/homelab" data-i18n="hl.link">Code and roadmap on GitHub</a></p>
         </article>
         <div class="more-repos" id="more-repos" hidden>
