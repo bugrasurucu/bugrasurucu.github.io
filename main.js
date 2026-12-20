@@ -279,7 +279,7 @@ const term = (() => {
     "ls projects": () => {
       line("orbitron/   saas-soc/", "dim");
       link("orbitron  → github.com/bugrasurucu/autonomous-devops-platform", "https://github.com/bugrasurucu/autonomous-devops-platform");
-      link("saas-soc  → bugrasurucu.is-a.dev/Saas-Soc", "https://bugrasurucu.is-a.dev/Saas-Soc/");
+      link("homelab  → github.com/bugrasurucu/homelab", "https://github.com/bugrasurucu/homelab");
     },
     "cat experience.txt": () => line(T()
       ? "2025–     DevOps Mühendisi, Orion Innovation\n2024–25   DevOps Mühendisi Stajyer, Orion Innovation\n2024      Sistem Mühendisi Stajyer, Kocasinan Belediyesi\n2018–24   Bilgisayar Mühendisliği, Erciyes Üniversitesi"
