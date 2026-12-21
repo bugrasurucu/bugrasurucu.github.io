@@ -67,6 +67,7 @@ const tr = {
   "soc.tag": "Yönetilen güvenlik sağlayıcıları için otonom güvenlik operasyonları.",
   "soc.p1": "Alarmları sınırlı ve açıklanabilir yapay zekâ akıl yürütmesiyle önceliklendiren bir SOC analiz platformu. Birden fazla SIEM'den gelen alarmlar OCSF'ye normalize edilir, FastAPI motoru tarafından incelenir ve TheHive veya Jira'ya aktarılır. Salt okunur MCP sunucuları ajana Wazuh, tehdit istihbaratı ve ClickHouse erişimi verir. GHCR üzerinden kind staging kümesine smoke testlerle, ardından onaylı production'a dağıtılır.",
   "soc.link": "Mimari dokümanları ve ADR'ler",
+  "soc.src": "GitHub'da kaynak kod",
   "hl.wip": "Devam ediyor",
   "hl.tag": "Oracle Cloud Always Free üzerinde GitOps ile yönetilen bir Kubernetes kümesi.",
   "hl.p1": "Tek bir Oracle Cloud Always Free VM'de, tamamen Git'ten yönetilen bir k3s kümesi. Argo CD repoyu tek bir \"app of apps\" kökü üzerinden izler ve geri kalan her şeyi dağıtır. Prune ve self-heal açık olduğu için elle yapılan bir değişiklik Git'teki hâline geri döner. kube-prometheus-stack metrikleri toplar, örnek podinfo servisi metriklerini bir ServiceMonitor ile verir. Grafana'ya açık port yerine Cloudflare Tunnel üzerinden erişilecek. Aynı uygulamalar yerel test için k3d'de de çalışır.",
@@ -279,6 +280,7 @@ const term = (() => {
     "ls projects": () => {
       line("orbitron/   saas-soc/", "dim");
       link("orbitron  → github.com/bugrasurucu/autonomous-devops-platform", "https://github.com/bugrasurucu/autonomous-devops-platform");
+      link("saas-soc  → bugrasurucu.is-a.dev/Saas-Soc", "https://bugrasurucu.is-a.dev/Saas-Soc/");
       link("homelab  → github.com/bugrasurucu/homelab", "https://github.com/bugrasurucu/homelab");
     },
     "cat experience.txt": () => line(T()
